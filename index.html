@@ -380,6 +380,20 @@
   }
   .stat-label{font-size:11px; color:var(--text-dim); letter-spacing:1px; margin-bottom:8px;}
   .stat .num{font-family:'Space Grotesk',sans-serif; font-size:32px; font-weight:800; color:var(--red-mid);}
+  .section-heading{font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:700; margin:8px 0 16px; color:var(--text);}
+  .news-gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px;}
+  .news-card{
+    background:rgba(0,0,0,0.3); border:1px solid var(--panel-border); border-radius:14px;
+    overflow:hidden;
+  }
+  .news-card-art{
+    height:110px; display:flex; align-items:center; justify-content:center;
+  }
+  .news-card-icon{font-size:34px; opacity:0.85;}
+  .news-card-body{padding:14px 16px;}
+  .news-card-title{font-size:14px; font-weight:700; margin-bottom:6px; line-height:1.4;}
+  .news-card-when{font-size:12px; color:var(--text-dim);}
+  /* Admin's simple news list (add/remove) — distinct from the Dashboard gallery above */
   .news-list{display:flex; flex-direction:column; gap:10px;}
   .news-row{
     display:flex; justify-content:space-between; align-items:center; gap:12px;
@@ -387,10 +401,20 @@
     border-radius:10px; padding:14px 16px; font-size:14px; font-weight:600;
   }
   .news-when{font-size:12.5px; color:var(--text-dim); font-weight:400; flex-shrink:0;}
-  .next-event-title{color:var(--red-mid); font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:800; margin-bottom:4px;}
 
   /* ---------- Table ---------- */
   table{width:100%; border-collapse:collapse;}
+  .member-table-panel{
+    overflow-x:auto;
+    overflow-y:auto;
+    max-height:70vh;
+    /* scrolls only once there are enough members to need it, but never
+       shows a visible scrollbar */
+    scrollbar-width:none;      /* Firefox */
+    -ms-overflow-style:none;   /* old Edge/IE */
+  }
+  .member-table-panel::-webkit-scrollbar{display:none;} /* Chrome/Safari */
+  .member-table-panel thead th{position:sticky; top:0; background:#0d0710; z-index:1;}
   th{
     text-align:left; font-size:12px; font-weight:600; color:var(--text-dim);
     padding:8px 12px; border-bottom:1px solid rgba(255,255,255,0.1);
@@ -567,18 +591,30 @@
     .template-grid{grid-template-columns:1fr;}
   }
 
-  /* ---------- Tickets ---------- */
-  .ticket-list{display:flex; flex-direction:column;}
-  .ticket-row{
-    display:flex; align-items:flex-start; gap:20px;
-    padding:20px 4px;
+  /* ---------- Tickets (Kanban board) ---------- */
+  .ticket-topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap;}
+  .ticket-board{display:grid; grid-template-columns:repeat(3, minmax(240px,1fr)); gap:16px; align-items:start;}
+  .ticket-column{
+    background:rgba(0,0,0,0.3); border:1px solid var(--panel-border);
+    border-radius:14px; overflow:hidden;
   }
-  .ticket-row.with-divider{border-top:1px solid rgba(255,255,255,0.08);}
-  .ticket-id{font-size:13px; color:var(--text-dim); flex-shrink:0; padding-top:2px; width:48px;}
-  .ticket-main{flex:1; min-width:0;}
-  .ticket-main h4{font-size:15px; margin-bottom:3px;}
+  .ticket-column-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; font-size:13.5px; font-weight:700;
+    border-top:3px solid; background:rgba(255,255,255,0.02);
+  }
+  .ticket-count{background:rgba(255,255,255,0.1); border-radius:10px; padding:2px 9px; font-size:11.5px; color:var(--text-dim); font-weight:600;}
+  .ticket-column-body{padding:12px; display:flex; flex-direction:column; gap:10px; min-height:80px;}
+  .ticket-empty{color:var(--text-dim); font-size:13px; text-align:center; padding:20px 0; opacity:0.6;}
+  .ticket-card{
+    all:unset; cursor:pointer; box-sizing:border-box; width:100%;
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px; padding:12px 14px; display:block;
+  }
+  .ticket-card:hover{background:rgba(255,255,255,0.07);}
+  .ticket-card-title{font-size:13.5px; font-weight:600; margin-bottom:8px; line-height:1.4;}
+  .ticket-card-meta{display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-dim);}
   .ticket-meta{font-size:12.5px; color:var(--text-dim); margin-bottom:8px;}
-  .ticket-desc{font-size:13.5px; color:var(--text-dim); line-height:1.55; margin-bottom:10px;}
   .status{padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; flex-shrink:0; letter-spacing:0.5px;}
   .status-Offen{background:rgba(255,45,77,0.22); color:#ff8fa0;}
   .status-Geschlossen{background:rgba(255,255,255,0.08); color:var(--text-dim);}
@@ -591,6 +627,9 @@
   .ticket-actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
   .reply-form{display:flex; gap:8px; margin-top:10px;}
   .reply-form input{flex:1;}
+  @media (max-width:900px){
+    .ticket-board{grid-template-columns:1fr;}
+  }
 
   /* ---------- Admin dashboard ---------- */
   .rank-dist{display:flex; flex-direction:column; gap:10px;}
@@ -911,7 +950,9 @@
     activeCharId: null,
     openSlotEditor: null,
     music: null,
-    musicStarted: false
+    musicStarted: false,
+    openTicketModal: null,   // null | {mode:"create"} | {mode:"view", id}
+    openEventModal: false
   };
 
   const RANK_LABEL = {Leader:"Leader", CoLeader:"Co-Leader", Offizier:"Offizier", Mitglied:"Mitglied", Rekrut:"Rekrut", Gast:"Gast"};
@@ -995,6 +1036,12 @@
 
   function isAdmin(user){
     return user && (user.rank === "Leader" || user.rank === "CoLeader");
+  }
+  // Member/Kalender and ticket-management controls need at least Rekrut —
+  // logged-out visitors and not-yet-accepted "Gast" accounts only get the
+  // public Dashboard + Tickets areas.
+  function hasFullAccess(user){
+    return !!user && user.rank !== "Gast";
   }
 
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -1410,10 +1457,10 @@
     if(eventsMigrated) await saveEvents();
     if(!state.tickets){
       state.tickets = [
-        {id:uid(), num:1042, title:"Bewerbung: Thorne", author:"Thorne", desc:"Möchte der Gilde beitreten.", status:"Offen", replies:[]},
-        {id:uid(), num:1041, title:"Loot-Streit Zitadelle", author:"Dravok", desc:"Beim letzten Raid war die Regel für epische Drops nicht ganz klar.", status:"In Arbeit", replies:[]},
-        {id:uid(), num:1039, title:"Discord-Rolle fehlt", author:"Ravena", desc:"Die Gildenrolle wurde nach dem Beitritt nicht automatisch vergeben.", status:"Offen", replies:[]},
-        {id:uid(), num:1035, title:"Raidzeit verschieben", author:"Nyxara", desc:"Bitte die Freitags-Raidzeit um eine Stunde nach hinten schieben.", status:"Geschlossen", replies:[]}
+        {id:uid(), num:1042, title:"Bewerbung: Thorne", author:"Thorne", desc:"Möchte der Gilde beitreten.", status:"Offen", dateStr:"19.09.2026", replies:[]},
+        {id:uid(), num:1041, title:"Loot-Streit Zitadelle", author:"Dravok", desc:"Beim letzten Raid war die Regel für epische Drops nicht ganz klar.", status:"In Arbeit", dateStr:"18.09.2026", replies:[]},
+        {id:uid(), num:1039, title:"Discord-Rolle fehlt", author:"Ravena", desc:"Die Gildenrolle wurde nach dem Beitritt nicht automatisch vergeben.", status:"Offen", dateStr:"17.09.2026", replies:[]},
+        {id:uid(), num:1035, title:"Raidzeit verschieben", author:"Nyxara", desc:"Bitte die Freitags-Raidzeit um eine Stunde nach hinten schieben.", status:"Geschlossen", dateStr:"15.09.2026", replies:[]}
       ];
       await saveTickets();
     }
@@ -1455,14 +1502,17 @@
 
   document.getElementById("select-aion").addEventListener("click", ()=>{
     gameSelectScreen.style.display = "none";
-    loginScreen.style.display = "flex";
+    showApp();
   });
   // "Guild Wars 3" is marked coming soon and has no portal yet — the button
   // is disabled in HTML, this is just a defensive no-op.
   const gwBtn = document.getElementById("select-gw");
   if(gwBtn) gwBtn.addEventListener("click", (e)=> e.preventDefault());
 
-  function goToApp(){
+  // Shows the app itself — with or without a logged-in user. Dashboard and
+  // Tickets are public; Member/Kalender need at least Rekrut, Admin needs
+  // Leader/Co-Leader (see renderNav() and hasFullAccess()).
+  function showApp(){
     modal.style.display = "none";
     gameSelectScreen.style.display = "none";
     loginScreen.style.display = "none";
@@ -1471,6 +1521,7 @@
     render();
     startMusic();
   }
+  function goToApp(){ showApp(); }
 
   // Finds the member for a logged-in Discord account, or prepares one for
   // a brand-new user (still needs a Hauptklasse before they have a member
@@ -1518,8 +1569,7 @@
     const discordError = params.get("discord_error");
     if(discordError){
       window.history.replaceState({}, document.title, window.location.pathname);
-      gameSelectScreen.style.display = "none";
-      loginScreen.style.display = "flex";
+      showApp(); // login failed — fall back to the public view rather than a dead-end screen
       alert("Discord-Login fehlgeschlagen: " + discordError);
       return true;
     }
@@ -1566,13 +1616,23 @@
   if(backLink) backLink.addEventListener("click", (e)=> e.preventDefault());
 
   document.getElementById("logout-btn").addEventListener("click", ()=>{
-    state.currentUser = null;
-    localStorage.removeItem(DISCORD_SESSION_KEY);
-    stopMusic();
-    state.musicStarted = false;
-    retryMusicOnFirstInteraction(); // re-arm in case the listeners already self-removed
-    appScreen.style.display = "none";
-    loginScreen.style.display = "flex";
+    if(state.currentUser){
+      // Log out, but stay right here — login is optional, so there's no
+      // separate gate to send people back to anymore.
+      state.currentUser = null;
+      localStorage.removeItem(DISCORD_SESSION_KEY);
+      stopMusic();
+      state.musicStarted = false;
+      retryMusicOnFirstInteraction(); // re-arm in case the listeners already self-removed
+      state.view = "home";
+      render();
+    } else {
+      if(!discordConfigured()){
+        alert("Discord-Login ist noch nicht eingerichtet: bitte DISCORD_CONFIG (clientId, workerUrl) im Code ausfüllen.");
+        return;
+      }
+      window.location.href = discordAuthorizeUrl();
+    }
   });
 
   document.getElementById("nav-brand-home").addEventListener("click", ()=>{
@@ -1630,8 +1690,8 @@
   /* ---------------- Nav ---------------- */
   const NAV_ITEMS = [
     {id:"home", label:"Dashboard", icon:"▦"},
-    {id:"member", label:"Member", icon:"👤"},
-    {id:"kalender", label:"Kalender", icon:"🗓️"},
+    {id:"member", label:"Member", icon:"👤", fullAccessOnly:true},
+    {id:"kalender", label:"Kalender", icon:"🗓️", fullAccessOnly:true},
     {id:"ticket", label:"Tickets", icon:"🎫"},
     {id:"admin", label:"Admin", icon:"🛡️", adminOnly:true}
   ];
@@ -1640,7 +1700,11 @@
     const navLinks = document.getElementById("nav-links");
     const user = state.currentUser;
     navLinks.innerHTML = NAV_ITEMS
-      .filter(item => !item.adminOnly || isAdmin(user))
+      .filter(item => {
+        if(item.adminOnly) return isAdmin(user);
+        if(item.fullAccessOnly) return hasFullAccess(user);
+        return true;
+      })
       .map(item => `
         <li>
           <button data-view="${item.id}" class="${state.view===item.id?'active':''}">
@@ -1655,51 +1719,54 @@
     document.getElementById("nav-user").innerHTML = user ? `
       <strong>${escapeHtml(user.name)}</strong>
       <span class="badge rank-${user.rank}">${RANK_LABEL[user.rank]}</span>
-    ` : "";
+      ${user.rank === "Gast" ? `<div style="font-size:11px; color:var(--text-dim); margin-top:6px;">Warte auf Annahme deiner Bewerbung</div>` : ""}
+    ` : `<div style="font-size:12px; color:var(--text-dim);">Nicht angemeldet</div>`;
+
+    const authBtn = document.getElementById("logout-btn");
+    authBtn.textContent = user ? "ABMELDEN" : "MIT DISCORD ANMELDEN";
   }
 
   /* ---------------- Views ---------------- */
   function renderHome(){
-    const total = state.members.length;
-    const activeRaids = state.events.filter(e=>e.typ==="Raid" && new Date(e.date) >= new Date(new Date().toDateString())).length;
-    const openTickets = state.tickets.filter(t=>t.status==="Offen").length;
-    const siege = (state.stats && state.stats.siege) || 0;
-    const nextEvent = [...state.events].sort((a,b)=> new Date(a.date)-new Date(b.date))[0];
     const news = [...(state.news||[])];
+    const user = state.currentUser;
+    const greeting = user
+      ? `Willkommen zurück, ${escapeHtml(user.name.split(" ")[0])}.`
+      : `Willkommen bei BlutAdler. <a href="#" id="home-login-link" style="color:var(--red-light); text-decoration:underline;">Mit Discord anmelden</a>, um Mitgliederbereich, Kalender und deinen eigenen Charakter freizuschalten.`;
+
+    const galleryCards = news.map((n,i)=>{
+      const hue = ["#e4052d","#ff5a63","#8c0014","#a8102c","#f22a4c"][i % 5];
+      return `
+        <div class="news-card">
+          <div class="news-card-art" style="background:linear-gradient(135deg, ${hue}33, #0d0710);">
+            <span class="news-card-icon">📰</span>
+          </div>
+          <div class="news-card-body">
+            <div class="news-card-title">${escapeHtml(n.title)}</div>
+            <div class="news-card-when">${escapeHtml(n.when)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
 
     return `
       <div class="page-title">Dashboard</div>
-      <div class="page-sub">Willkommen zurück, ${escapeHtml(state.currentUser.name.split(" ")[0])}.</div>
+      <div class="page-sub">${greeting}</div>
       <div class="title-underline"></div>
 
-      <div class="stat-grid">
-        <div class="stat"><div class="stat-label">MITGLIEDER</div><div class="num">${total}</div></div>
-        <div class="stat"><div class="stat-label">AKTIVE RAIDS</div><div class="num">${activeRaids}</div></div>
-        <div class="stat"><div class="stat-label">OFFENE TICKETS</div><div class="num">${openTickets}</div></div>
-        <div class="stat"><div class="stat-label">SIEGE DIESE WOCHE</div><div class="num">${siege}</div></div>
-      </div>
-
-      <div class="panel">
-        <h3>Neuigkeiten</h3>
-        <div class="news-list">
-          ${news.length ? news.map(n=>`
-            <div class="news-row">
-              <span>${escapeHtml(n.title)}</span>
-              <span class="news-when">${escapeHtml(n.when)}</span>
-            </div>
-          `).join("") : `<div class="empty-note">Noch keine Neuigkeiten.</div>`}
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Nächstes Event</h3>
-        ${nextEvent ? `
-          <div class="next-event-title">${EVENT_TYPES[nextEvent.typ] ? EVENT_TYPES[nextEvent.typ].icon + " " : ""}${escapeHtml(nextEvent.name)}</div>
-          <div class="event-time">${new Date(nextEvent.date).toLocaleDateString('de-DE',{weekday:'long', day:'2-digit', month:'2-digit'})}, ${nextEvent.time} Uhr</div>
-          ${nextEvent.desc ? `<p style="color:var(--text-dim); font-size:13.5px; margin-top:8px; line-height:1.5;">${escapeHtml(nextEvent.desc)}</p>` : ""}
-          ` : `<div class="empty-note">Aktuell sind keine Termine geplant.</div>`}
-      </div>
+      <h3 class="section-heading">Neues von BlutAdler</h3>
+      ${news.length ? `<div class="news-gallery">${galleryCards}</div>` : `<div class="empty-note">Noch keine Neuigkeiten.</div>`}
     `;
+  }
+
+  function attachHomeEvents(){
+    const loginLink = document.getElementById("home-login-link");
+    if(loginLink){
+      loginLink.addEventListener("click", (e)=>{
+        e.preventDefault();
+        document.getElementById("logout-btn").click(); // same button handles login when logged out
+      });
+    }
   }
 
   function renderMember(){
@@ -1758,7 +1825,7 @@
       <div class="page-sub">Die Schwingen der Gilde.</div>
       <div class="title-underline"></div>
 
-      <div class="panel" style="overflow-x:auto;">
+      <div class="panel member-table-panel">
         <table>
           <thead>
             <tr>
@@ -1768,17 +1835,6 @@
           <tbody id="member-tbody">${rows}</tbody>
         </table>
       </div>
-
-      ${admin ? `
-      <div class="panel">
-        <h3>Klassen der Gilde verwalten</h3>
-        <div class="page-sub" style="margin-bottom:14px;">Hier legst du fest, welche Klassen es in BlutAdler überhaupt gibt (Standard: die 8 Aion 2-Klassen). Klasse & Rolle eines Charakters stellst du über einen Klick auf seine Pille in der Tabelle ein.</div>
-        <div class="class-list" id="class-list">${renderClassChips()}</div>
-        <div class="add-class-row">
-          <input type="text" id="new-class-input" placeholder="Neue Klasse, z. B. Brawler">
-          <button class="btn btn-primary" id="add-class-btn">Hinzufügen</button>
-        </div>
-      </div>` : ""}
 
       ${renderCharacterModal()}
     `;
@@ -1855,35 +1911,47 @@
     const selectedTemplate = state.newEventTemplate || EVENT_TEMPLATES[0].name;
 
     return `
-      <div class="page-title">Kalender</div>
-      <div class="page-sub">Aion 2 — Dungeons, Raids und Gilden-Events.</div>
-      <div class="title-underline"></div>
-
-      ${admin ? `
-      <div class="panel">
-        <h3 class="panel-title-icon">📅 NEUES EVENT ERSTELLEN</h3>
-        <div class="page-sub" style="margin-bottom:10px;">VORLAGE WÄHLEN</div>
-        <div class="template-grid">
-          ${EVENT_TEMPLATES.map(t=>`
-            <button class="template-card ${t.name===selectedTemplate ? 'selected':''}" data-action="select-template" data-name="${escapeHtml(t.name)}">
-              <span class="template-icon">${t.typ==='Raid' ? '👑' : '🛡️'}</span>
-              <span class="template-info">
-                <span class="template-name">${escapeHtml(t.name)}</span>
-                <span class="template-meta">${t.typ} · ${t.players}</span>
-              </span>
-            </button>
-          `).join("")}
+      <div class="ticket-topbar">
+        <div>
+          <div class="page-title">Kalender</div>
+          <div class="page-sub" style="margin-bottom:0;">Aion 2 — Dungeons, Raids und Gilden-Events.</div>
         </div>
+        ${admin ? `<button class="btn btn-primary" id="open-event-modal-btn">+ Event erstellen</button>` : ""}
+      </div>
 
-        <div class="page-sub" style="margin:20px 0 8px;">DATUM &amp; UHRZEIT</div>
-        <div class="field"><input id="ev-datetime" type="datetime-local"></div>
-        <div class="field"><input id="ev-note" type="text" placeholder="Notiz (optional), z. B. Gruppe 1"></div>
-        <button class="btn btn-primary btn-wide" id="add-event-btn">EVENT ANLEGEN</button>
-      </div>` : ""}
-
-      <div class="page-sub" style="margin:26px 0 4px; text-transform:uppercase; font-weight:700; letter-spacing:1px; color:var(--red-mid);">Kommende Termine</div>
       <div class="panel">
         ${sorted.length ? rows : `<div class="empty-note">Noch keine Termine eingetragen.</div>`}
+      </div>
+
+      ${admin ? renderEventModal(selectedTemplate) : ""}
+    `;
+  }
+
+  function renderEventModal(selectedTemplate){
+    if(!state.openEventModal) return "";
+    return `
+      <div class="modal-overlay" id="event-modal-overlay">
+        <div class="modal modal-wide">
+          <button class="modal-close-x" id="close-event-modal">✕</button>
+          <h2 class="panel-title-icon">📅 Neues Event erstellen</h2>
+          <div class="sub">Vorlage wählen</div>
+          <div class="template-grid">
+            ${EVENT_TEMPLATES.map(t=>`
+              <button class="template-card ${t.name===selectedTemplate ? 'selected':''}" data-action="select-template" data-name="${escapeHtml(t.name)}">
+                <span class="template-icon">${t.typ==='Raid' ? '👑' : '🛡️'}</span>
+                <span class="template-info">
+                  <span class="template-name">${escapeHtml(t.name)}</span>
+                  <span class="template-meta">${t.typ} · ${t.players}</span>
+                </span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="page-sub" style="margin:20px 0 8px;">Datum &amp; Uhrzeit</div>
+          <div class="field"><input id="ev-datetime" type="datetime-local"></div>
+          <div class="field"><input id="ev-note" type="text" placeholder="Notiz (optional), z. B. Gruppe 1"></div>
+          <button class="btn btn-primary btn-wide" id="add-event-btn">Event anlegen</button>
+        </div>
       </div>
     `;
   }
@@ -1895,22 +1963,121 @@
     return "Offen";
   }
 
+  const TICKET_COLUMNS = [
+    {status:"Offen", title:"New", icon:"🆕", topColor:"#3b82f6"},
+    {status:"In Arbeit", title:"In Progress", icon:"🔧", topColor:"#f5a623"},
+    {status:"Geschlossen", title:"Done", icon:"✅", topColor:"#22c55e"}
+  ];
+
   function renderTicket(){
     const user = state.currentUser;
     const admin = isAdmin(user);
-    const visible = admin ? state.tickets : state.tickets.filter(t=> t.authorId ? t.authorId===user.id : t.author===user.name);
+    const visible = !user ? state.tickets
+      : admin ? state.tickets
+      : state.tickets.filter(t=> t.authorId ? t.authorId===user.id : t.author===user.name);
 
-    const items = visible.map((t,i) => {
-      const authorMember = state.members.find(m=> t.authorId ? m.id===t.authorId : m.name===t.author);
-      const canAccept = admin && !t.accepted && authorMember && authorMember.rank === "Gast" && t.ingameName && t.klasse && t.rolle;
+    function ticketCard(t){
       return `
-      <div class="ticket-row ${i>0?'with-divider':''}">
-        <div class="ticket-id">#${t.num || "----"}</div>
-        <div class="ticket-main">
-          <h4>${escapeHtml(t.title)}</h4>
-          <div class="ticket-meta">von ${escapeHtml(t.author)}${t.accepted ? ' · <span style="color:var(--red-light);">✓ Angenommen</span>' : ''}</div>
-          ${(t.ingameName || t.klasse || t.rolle) ? `<div class="ticket-meta">Ingame-Name: ${escapeHtml(t.ingameName||'—')} · Klasse: ${escapeHtml(t.klasse||'—')} · Rolle: ${escapeHtml(t.rolle||'—')}</div>` : ""}
-          <div class="ticket-desc">${escapeHtml(t.desc)}</div>
+        <button class="ticket-card" data-action="open-ticket" data-id="${t.id}">
+          <div class="ticket-card-title">${t.klasse ? "🔧" : "✨"} ${escapeHtml(t.title)}</div>
+          <div class="ticket-card-meta">
+            <span>${escapeHtml(t.author)}${t.accepted ? " · ✓" : ""}</span>
+            <span>${t.dateStr || ""}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    const columns = TICKET_COLUMNS.map(col => {
+      const items = visible.filter(t => t.status === col.status);
+      return `
+        <div class="ticket-column">
+          <div class="ticket-column-head" style="border-top-color:${col.topColor};">
+            <span>${col.icon} ${col.title}</span>
+            <span class="ticket-count">${items.length}</span>
+          </div>
+          <div class="ticket-column-body">
+            ${items.length ? items.map(ticketCard).join("") : `<div class="ticket-empty">Nothing here</div>`}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="ticket-topbar">
+        <div>
+          <div class="page-title">🎫 Tickets</div>
+          <div class="page-sub" style="margin-bottom:0;">Anfragen, Bewerbungen und Streitfälle.</div>
+        </div>
+        <button class="btn btn-primary" id="open-new-ticket-btn">+ Neues Ticket</button>
+      </div>
+      <div class="ticket-board">${columns}</div>
+      ${renderTicketModal()}
+    `;
+  }
+
+  function renderTicketModal(){
+    const modalState = state.openTicketModal;
+    if(!modalState) return "";
+    const user = state.currentUser;
+    const admin = isAdmin(user);
+
+    if(modalState.mode === "create"){
+      const isGast = user && user.rank === "Gast";
+      if(!user){
+        return `
+        <div class="modal-overlay" id="ticket-modal-overlay">
+          <div class="modal">
+            <button class="modal-close-x" id="close-ticket-modal">✕</button>
+            <h2>Anmeldung nötig</h2>
+            <div class="sub">Um ein Ticket oder eine Bewerbung einzureichen, melde dich zuerst mit Discord an.</div>
+            <button class="btn btn-primary" id="ticket-login-prompt" style="width:100%;">Mit Discord anmelden</button>
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="modal-overlay" id="ticket-modal-overlay">
+        <div class="modal modal-wide">
+          <button class="modal-close-x" id="close-ticket-modal">✕</button>
+          <h2>${isGast ? "Bewerbung einreichen" : "Neues Ticket erstellen"}</h2>
+          ${isGast ? `<div class="sub">Als Gast wirst du erst zum Rekrut, sobald ein Admin deine Bewerbung annimmt.</div>` : ""}
+          <div class="field"><label for="tk-title">Titel</label><input id="tk-title" type="text" placeholder="Kurze Zusammenfassung"></div>
+          <div class="field"><label for="tk-ingame">Ingame-Name</label><input id="tk-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <div class="field" style="flex:1; min-width:160px;">
+              <label for="tk-klasse">Klasse</label>
+              <select id="tk-klasse">
+                <option value="" disabled selected>Klasse wählen…</option>
+                ${state.classes.map(k=>`<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field" style="flex:1; min-width:160px;">
+              <label for="tk-rolle">Rolle</label>
+              <select id="tk-rolle">
+                <option value="" disabled selected>Rolle wählen…</option>
+                ${ROLLE_OPTIONS.map(r=>`<option value="${r}">${r}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="tk-desc">Beschreibung</label><textarea id="tk-desc" placeholder="Was ist dein Anliegen?"></textarea></div>
+          <button class="btn btn-primary" id="add-ticket-btn" style="width:100%;">Ticket absenden</button>
+        </div>
+      </div>`;
+    }
+
+    // mode === "view"
+    const t = state.tickets.find(x=>x.id===modalState.id);
+    if(!t) return "";
+    const authorMember = state.members.find(m=> t.authorId ? m.id===t.authorId : m.name===t.author);
+    const canAccept = admin && !t.accepted && authorMember && authorMember.rank === "Gast" && t.ingameName && t.klasse && t.rolle;
+    return `
+      <div class="modal-overlay" id="ticket-modal-overlay">
+        <div class="modal modal-wide">
+          <button class="modal-close-x" id="close-ticket-modal">✕</button>
+          <h2>${escapeHtml(t.title)}</h2>
+          <div class="sub">von ${escapeHtml(t.author)}${t.accepted ? " · ✓ Angenommen" : ""}</div>
+          ${(t.ingameName || t.klasse || t.rolle) ? `<div class="ticket-meta" style="margin-bottom:10px;">Ingame-Name: ${escapeHtml(t.ingameName||'—')} · Klasse: ${escapeHtml(t.klasse||'—')} · Rolle: ${escapeHtml(t.rolle||'—')}</div>` : ""}
+          <p style="font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-bottom:14px;">${escapeHtml(t.desc)}</p>
           ${t.replies.map(r=>`<div class="reply"><div class="who">${escapeHtml(r.by)}</div>${escapeHtml(r.text)}</div>`).join("")}
           ${admin ? `
             <div class="reply-form">
@@ -1925,44 +2092,6 @@
             </div>
           ` : ""}
         </div>
-        <span class="status status-${statusClass(t.status)}">${t.status.toUpperCase()}</span>
-      </div>
-    `;}).join("");
-
-    const isGast = user.rank === "Gast";
-
-    return `
-      <div class="page-title">Tickets</div>
-      <div class="page-sub">Anfragen, Bewerbungen und Streitfälle.</div>
-      <div class="title-underline"></div>
-
-      <div class="panel" style="margin-top:22px;">
-        ${visible.length ? `<div class="ticket-list">${items}</div>` : `<div class="empty-note">Keine Tickets vorhanden.</div>`}
-      </div>
-
-      <div class="panel">
-        <h3>${isGast ? "Bewerbung einreichen" : "Neues Ticket erstellen"}</h3>
-        ${isGast ? `<div class="page-sub" style="margin-bottom:14px;">Als Gast wirst du erst zum Rekrut, sobald ein Admin deine Bewerbung annimmt.</div>` : ""}
-        <div class="field"><label for="tk-title">Titel</label><input id="tk-title" type="text" placeholder="Kurze Zusammenfassung"></div>
-        <div class="field"><label for="tk-ingame">Ingame-Name</label><input id="tk-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <div class="field" style="flex:1; min-width:160px;">
-            <label for="tk-klasse">Klasse</label>
-            <select id="tk-klasse">
-              <option value="" disabled selected>Klasse wählen…</option>
-              ${state.classes.map(k=>`<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("")}
-            </select>
-          </div>
-          <div class="field" style="flex:1; min-width:160px;">
-            <label for="tk-rolle">Rolle</label>
-            <select id="tk-rolle">
-              <option value="" disabled selected>Rolle wählen…</option>
-              ${ROLLE_OPTIONS.map(r=>`<option value="${r}">${r}</option>`).join("")}
-            </select>
-          </div>
-        </div>
-        <div class="field"><label for="tk-desc">Beschreibung</label><textarea id="tk-desc" placeholder="Was ist dein Anliegen?"></textarea></div>
-        <button class="btn btn-primary" id="add-ticket-btn">Ticket absenden</button>
       </div>
     `;
   }
@@ -1979,6 +2108,16 @@
         <div class="stat"><div class="stat-label">OFFENE TICKETS</div><div class="num">${state.tickets.filter(t=>t.status==='Offen').length}</div></div>
         <div class="stat"><div class="stat-label">GEPLANTE TERMINE</div><div class="num">${state.events.length}</div></div>
         <div class="stat"><div class="stat-label">KLASSEN IM EINSATZ</div><div class="num">${state.classes.length}</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Klassen der Gilde verwalten</h3>
+        <div class="page-sub" style="margin-bottom:14px;">Hier legst du fest, welche Klassen es in BlutAdler überhaupt gibt (Standard: die 8 Aion 2-Klassen). Klasse &amp; Rolle eines Charakters stellst du im Member-Bereich über einen Klick auf seine Pille ein.</div>
+        <div class="class-list" id="class-list">${renderClassChips()}</div>
+        <div class="add-class-row">
+          <input type="text" id="new-class-input" placeholder="Neue Klasse, z. B. Brawler">
+          <button class="btn btn-primary" id="add-class-btn">Hinzufügen</button>
+        </div>
       </div>
 
       <div class="panel">
@@ -2412,6 +2551,48 @@
   }
 
   function attachAdminEvents(){
+    // global guild class list (add / rename / delete class types)
+    document.querySelectorAll('[data-action="rename-class"]').forEach(input=>{
+      input.addEventListener("change", async ()=>{
+        const orig = input.dataset.orig;
+        const val = input.value.trim();
+        if(!val || val===orig) { input.value = orig; return; }
+        if(state.classes.includes(val)){ alert("Diese Klasse existiert bereits."); input.value = orig; return; }
+        state.classes = state.classes.map(c=> c===orig ? val : c);
+        state.members.forEach(m=>{
+          (m.characters||[]).forEach(c=>{ if(c.klasse===orig) c.klasse = val; });
+        });
+        await saveClasses(); await saveMembers();
+        render();
+      });
+    });
+    document.querySelectorAll('[data-action="delete-class"]').forEach(btn=>{
+      btn.addEventListener("click", async ()=>{
+        const cls = btn.dataset.class;
+        const inUse = state.members.filter(m=>(m.characters||[]).some(c=>c.klasse===cls)).length;
+        if(inUse > 0 && !confirm(`${inUse} Mitglied(er) haben Charaktere mit "${cls}". Trotzdem löschen?`)) return;
+        state.classes = state.classes.filter(c=>c!==cls);
+        const fallback = state.classes[0] || "";
+        state.members.forEach(m=>{
+          (m.characters||[]).forEach(c=>{ if(c.klasse===cls) c.klasse = fallback; });
+        });
+        await saveClasses(); await saveMembers();
+        render();
+      });
+    });
+    const addClassBtn = document.getElementById("add-class-btn");
+    if(addClassBtn){
+      addClassBtn.addEventListener("click", async ()=>{
+        const input = document.getElementById("new-class-input");
+        const val = input.value.trim();
+        if(!val) return;
+        if(state.classes.includes(val)){ alert("Diese Klasse existiert bereits."); return; }
+        state.classes.push(val);
+        await saveClasses();
+        render();
+      });
+    }
+
     const siegeInput = document.getElementById("siege-input");
     if(siegeInput){
       siegeInput.addEventListener("change", async ()=>{
@@ -2516,12 +2697,21 @@
   function render(){
     renderNav();
     const main = document.getElementById("main");
+    // Defensive: Member/Kalender/Charakter need at least Rekrut, Admin needs
+    // Leader/Co-Leader. The nav already hides these links otherwise, but
+    // guard here too in case state.view is stale (e.g. after a logout).
+    if((state.view==="member" || state.view==="kalender" || state.view==="character") && !hasFullAccess(state.currentUser)){
+      state.view = "home";
+    }
+    if(state.view==="admin" && !isAdmin(state.currentUser)){
+      state.view = "home";
+    }
     switch(state.view){
-      case "home": main.innerHTML = renderHome(); break;
+      case "home": main.innerHTML = renderHome(); attachHomeEvents(); break;
       case "member": main.innerHTML = renderMember(); attachMemberEvents(); break;
       case "kalender": main.innerHTML = renderKalender(); attachKalenderEvents(); break;
       case "ticket": main.innerHTML = renderTicket(); attachTicketEvents(); break;
-      case "admin": main.innerHTML = isAdmin(state.currentUser) ? renderAdmin() : renderHome(); if(isAdmin(state.currentUser)) attachAdminEvents(); break;
+      case "admin": main.innerHTML = renderAdmin(); attachAdminEvents(); break;
       case "character": main.innerHTML = renderCharacter(); attachCharacterEvents(); break;
       default: main.innerHTML = renderHome();
     }
@@ -2667,48 +2857,6 @@
         render();
       });
     }
-
-    // global guild class list (add / rename / delete class types)
-    document.querySelectorAll('[data-action="rename-class"]').forEach(input=>{
-      input.addEventListener("change", async ()=>{
-        const orig = input.dataset.orig;
-        const val = input.value.trim();
-        if(!val || val===orig) { input.value = orig; return; }
-        if(state.classes.includes(val)){ alert("Diese Klasse existiert bereits."); input.value = orig; return; }
-        state.classes = state.classes.map(c=> c===orig ? val : c);
-        state.members.forEach(m=>{
-          (m.characters||[]).forEach(c=>{ if(c.klasse===orig) c.klasse = val; });
-        });
-        await saveClasses(); await saveMembers();
-        render();
-      });
-    });
-    document.querySelectorAll('[data-action="delete-class"]').forEach(btn=>{
-      btn.addEventListener("click", async ()=>{
-        const cls = btn.dataset.class;
-        const inUse = state.members.filter(m=>(m.characters||[]).some(c=>c.klasse===cls)).length;
-        if(inUse > 0 && !confirm(`${inUse} Mitglied(er) haben Charaktere mit "${cls}". Trotzdem löschen?`)) return;
-        state.classes = state.classes.filter(c=>c!==cls);
-        const fallback = state.classes[0] || "";
-        state.members.forEach(m=>{
-          (m.characters||[]).forEach(c=>{ if(c.klasse===cls) c.klasse = fallback; });
-        });
-        await saveClasses(); await saveMembers();
-        render();
-      });
-    });
-    const addBtn = document.getElementById("add-class-btn");
-    if(addBtn){
-      addBtn.addEventListener("click", async ()=>{
-        const input = document.getElementById("new-class-input");
-        const val = input.value.trim();
-        if(!val) return;
-        if(state.classes.includes(val)){ alert("Diese Klasse existiert bereits."); return; }
-        state.classes.push(val);
-        await saveClasses();
-        render();
-      });
-    }
   }
 
   function attachKalenderEvents(){
@@ -2719,6 +2867,19 @@
         render();
       });
     });
+    const openBtn = document.getElementById("open-event-modal-btn");
+    if(openBtn){
+      openBtn.addEventListener("click", ()=>{
+        state.openEventModal = true;
+        render();
+      });
+    }
+    const closeBtn = document.getElementById("close-event-modal");
+    if(closeBtn){ closeBtn.addEventListener("click", ()=>{ state.openEventModal = false; render(); }); }
+    const overlay = document.getElementById("event-modal-overlay");
+    if(overlay){
+      overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ state.openEventModal = false; render(); } });
+    }
     document.querySelectorAll('[data-action="select-template"]').forEach(btn=>{
       btn.addEventListener("click", ()=>{
         state.newEventTemplate = btn.dataset.name;
@@ -2736,12 +2897,37 @@
         const [date, time] = dt.split("T");
         state.events.push({id:uid(), typ:template.typ, name:template.name, date, time: time || "20:00", desc:note});
         await saveEvents();
+        state.openEventModal = false;
         render();
       });
     }
   }
 
   function attachTicketEvents(){
+    const newTicketBtn = document.getElementById("open-new-ticket-btn");
+    if(newTicketBtn){
+      newTicketBtn.addEventListener("click", ()=>{
+        state.openTicketModal = {mode:"create"};
+        render();
+      });
+    }
+    document.querySelectorAll('[data-action="open-ticket"]').forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        state.openTicketModal = {mode:"view", id: btn.dataset.id};
+        render();
+      });
+    });
+    const closeBtn = document.getElementById("close-ticket-modal");
+    if(closeBtn){ closeBtn.addEventListener("click", ()=>{ state.openTicketModal = null; render(); }); }
+    const overlay = document.getElementById("ticket-modal-overlay");
+    if(overlay){
+      overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ state.openTicketModal = null; render(); } });
+    }
+
+    const loginPromptBtn = document.getElementById("ticket-login-prompt");
+    if(loginPromptBtn){
+      loginPromptBtn.addEventListener("click", ()=> document.getElementById("logout-btn").click());
+    }
     const addBtn = document.getElementById("add-ticket-btn");
     if(addBtn){
       addBtn.addEventListener("click", async ()=>{
@@ -2760,9 +2946,12 @@
           id:uid(), num:maxNum+1, title, desc,
           author:state.currentUser.name, authorId:state.currentUser.id,
           ingameName, klasse, rolle,
-          status:"Offen", accepted:false, replies:[]
+          status:"Offen", accepted:false,
+          dateStr: new Date().toLocaleDateString("de-DE"),
+          replies:[]
         });
         await saveTickets();
+        state.openTicketModal = null;
         render();
       });
     }
