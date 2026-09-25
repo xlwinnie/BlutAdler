@@ -592,7 +592,18 @@
   }
 
   /* ---------- Tickets (Kanban board) ---------- */
-  .ticket-topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap;}
+  .ticket-topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap;}
+  .ticket-tabs{display:flex; gap:8px; margin-bottom:20px;}
+  .ticket-tab{
+    all:unset; cursor:pointer; padding:9px 18px; border-radius:10px;
+    font-size:13px; font-weight:700; color:var(--text-dim);
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+  }
+  .ticket-tab:hover{background:rgba(255,255,255,0.07); color:var(--text);}
+  .ticket-tab.active{
+    background:linear-gradient(90deg, rgba(228,5,45,0.3), rgba(140,0,20,0.15));
+    color:#fff; border-color:rgba(228,5,45,0.4);
+  }
   .ticket-board{display:grid; grid-template-columns:repeat(3, minmax(240px,1fr)); gap:16px; align-items:start;}
   .ticket-column{
     background:rgba(0,0,0,0.3); border:1px solid var(--panel-border);
@@ -942,6 +953,8 @@
     classes: [],
     events: [],
     tickets: [],
+    publicTickets: [],
+    ticketTab: "public", // "public" | "member" — which board is shown on the Tickets page
     loaded: false,
     openRowMenu: null,
     openClassModalFor: null,
@@ -951,7 +964,7 @@
     openSlotEditor: null,
     music: null,
     musicStarted: false,
-    openTicketModal: null,   // null | {mode:"create"} | {mode:"view", id}
+    openTicketModal: null,   // null | {system:"public"|"member", mode:"create"} | {system, mode:"view", id}
     openEventModal: false
   };
 
@@ -1347,6 +1360,10 @@
       state.tickets = t ? JSON.parse(t.value) : null;
     }catch(e){ state.tickets = null; if(!isNotFoundError(e)) reportStorageFailure("Tickets laden", e); }
     try{
+      const pt = await window.storage.get("publicTickets", true);
+      state.publicTickets = pt ? JSON.parse(pt.value) : null;
+    }catch(e){ state.publicTickets = null; if(!isNotFoundError(e)) reportStorageFailure("Öffentliche Tickets laden", e); }
+    try{
       let mu = null;
       try{ mu = await window.storage.get("music", true); }
       catch(e){ /* not found or shared read failing — try personal fallback below */ }
@@ -1464,6 +1481,13 @@
       ];
       await saveTickets();
     }
+    if(!state.publicTickets){
+      state.publicTickets = [
+        {id:uid(), num:2001, title:"Feature: Filter für die Klassenübersicht", author:"Anonym", desc:"Wäre cool, wenn man die Member-Liste nach Klasse filtern könnte.", status:"Offen", dateStr:"19.09.2026", replies:[]},
+        {id:uid(), num:2000, title:"Bug: Datum im Kalender falsch formatiert", author:"Gast", desc:"Bei manchen Events wird das Datum falsch herum angezeigt.", status:"In Arbeit", dateStr:"18.09.2026", replies:[]}
+      ];
+      await savePublicTickets();
+    }
     try{
       const nw = await window.storage.get("news", true);
       state.news = nw ? JSON.parse(nw.value) : null;
@@ -1491,6 +1515,7 @@
   async function saveClasses(){ try{ await window.storage.set("classes", JSON.stringify(state.classes), true); }catch(e){ reportStorageFailure("Klassen", e); } }
   async function saveEvents(){ try{ await window.storage.set("events", JSON.stringify(state.events), true); }catch(e){ reportStorageFailure("Kalender", e); } }
   async function saveTickets(){ try{ await window.storage.set("tickets", JSON.stringify(state.tickets), true); }catch(e){ reportStorageFailure("Tickets", e); } }
+  async function savePublicTickets(){ try{ await window.storage.set("publicTickets", JSON.stringify(state.publicTickets), true); }catch(e){ reportStorageFailure("Öffentliche Tickets", e); } }
   async function saveNews(){ try{ await window.storage.set("news", JSON.stringify(state.news), true); }catch(e){ reportStorageFailure("Neuigkeiten", e); } }
   async function saveStats(){ try{ await window.storage.set("stats", JSON.stringify(state.stats), true); }catch(e){ reportStorageFailure("Statistiken", e); } }
 
@@ -1969,16 +1994,17 @@
     {status:"Geschlossen", title:"Done", icon:"✅", topColor:"#22c55e"}
   ];
 
+  function ticketsOf(system){ return system === "public" ? state.publicTickets : state.tickets; }
+  function saveTicketsOf(system){ return system === "public" ? savePublicTickets() : saveTickets(); }
+
   function renderTicket(){
     const user = state.currentUser;
     const admin = isAdmin(user);
-    const visible = !user ? state.tickets
-      : admin ? state.tickets
-      : state.tickets.filter(t=> t.authorId ? t.authorId===user.id : t.author===user.name);
+    const tab = state.ticketTab;
 
-    function ticketCard(t){
+    function ticketCard(t, system){
       return `
-        <button class="ticket-card" data-action="open-ticket" data-id="${t.id}">
+        <button class="ticket-card" data-action="open-ticket" data-id="${t.id}" data-system="${system}">
           <div class="ticket-card-title">${t.klasse ? "🔧" : "✨"} ${escapeHtml(t.title)}</div>
           <div class="ticket-card-meta">
             <span>${escapeHtml(t.author)}${t.accepted ? " · ✓" : ""}</span>
@@ -1988,30 +2014,54 @@
       `;
     }
 
-    const columns = TICKET_COLUMNS.map(col => {
-      const items = visible.filter(t => t.status === col.status);
-      return `
-        <div class="ticket-column">
-          <div class="ticket-column-head" style="border-top-color:${col.topColor};">
-            <span>${col.icon} ${col.title}</span>
-            <span class="ticket-count">${items.length}</span>
+    function renderBoard(system, visible){
+      const columns = TICKET_COLUMNS.map(col => {
+        const items = visible.filter(t => t.status === col.status);
+        return `
+          <div class="ticket-column">
+            <div class="ticket-column-head" style="border-top-color:${col.topColor};">
+              <span>${col.icon} ${col.title}</span>
+              <span class="ticket-count">${items.length}</span>
+            </div>
+            <div class="ticket-column-body">
+              ${items.length ? items.map(t=>ticketCard(t, system)).join("") : `<div class="ticket-empty">Nothing here</div>`}
+            </div>
           </div>
-          <div class="ticket-column-body">
-            ${items.length ? items.map(ticketCard).join("") : `<div class="ticket-empty">Nothing here</div>`}
-          </div>
-        </div>
-      `;
-    }).join("");
+        `;
+      }).join("");
+      return `<div class="ticket-board">${columns}</div>`;
+    }
+
+    let boardHtml, newBtnHtml = "";
+    if(tab === "public"){
+      boardHtml = renderBoard("public", state.publicTickets);
+      newBtnHtml = `<button class="btn btn-primary" id="open-new-ticket-btn" data-system="public">+ Neues Ticket</button>`;
+    } else {
+      if(!hasFullAccess(user)){
+        const msg = user
+          ? "Der Mitglieder-Bereich ist nur für angenommene Mitglieder (ab Rekrut). Bewerbungen laufen über den öffentlichen Bereich."
+          : "Das Mitglieder-Ticketsystem ist nur für angemeldete Gildenmitglieder sichtbar. Bewerbungen laufen über den öffentlichen Bereich.";
+        boardHtml = `<div class="panel"><p style="color:var(--text-dim); font-size:13.5px; line-height:1.6; margin-bottom:16px;">${msg}</p>${!user ? `<button class="btn btn-primary" id="member-tab-login-prompt">Mit Discord anmelden</button>` : ""}</div>`;
+      } else {
+        const visible = admin ? state.tickets : state.tickets.filter(t=> t.authorId ? t.authorId===user.id : t.author===user.name);
+        boardHtml = renderBoard("member", visible);
+        newBtnHtml = `<button class="btn btn-primary" id="open-new-ticket-btn" data-system="member">+ Neues Ticket</button>`;
+      }
+    }
 
     return `
       <div class="ticket-topbar">
         <div>
           <div class="page-title">🎫 Tickets</div>
-          <div class="page-sub" style="margin-bottom:0;">Anfragen, Bewerbungen und Streitfälle.</div>
+          <div class="page-sub" style="margin-bottom:0;">Öffentlich für Anfragen &amp; Bewerbungen, Mitglieder-Bereich für interne Anliegen (ab Rekrut).</div>
         </div>
-        <button class="btn btn-primary" id="open-new-ticket-btn">+ Neues Ticket</button>
+        ${newBtnHtml}
       </div>
-      <div class="ticket-board">${columns}</div>
+      <div class="ticket-tabs">
+        <button class="ticket-tab ${tab==='public'?'active':''}" data-action="ticket-tab" data-tab="public">Öffentlich</button>
+        <button class="ticket-tab ${tab==='member'?'active':''}" data-action="ticket-tab" data-tab="member">Mitglieder${!hasFullAccess(user) ? ' 🔒' : ''}</button>
+      </div>
+      ${boardHtml}
       ${renderTicketModal()}
     `;
   }
@@ -2019,19 +2069,51 @@
   function renderTicketModal(){
     const modalState = state.openTicketModal;
     if(!modalState) return "";
+    const system = modalState.system || "public";
     const user = state.currentUser;
     const admin = isAdmin(user);
 
     if(modalState.mode === "create"){
-      const isGast = user && user.rank === "Gast";
-      if(!user){
+      if(system === "member" && !hasFullAccess(user)){
         return `
         <div class="modal-overlay" id="ticket-modal-overlay">
           <div class="modal">
             <button class="modal-close-x" id="close-ticket-modal">✕</button>
-            <h2>Anmeldung nötig</h2>
-            <div class="sub">Um ein Ticket oder eine Bewerbung einzureichen, melde dich zuerst mit Discord an.</div>
-            <button class="btn btn-primary" id="ticket-login-prompt" style="width:100%;">Mit Discord anmelden</button>
+            <h2>${user ? "Nur für Mitglieder" : "Anmeldung nötig"}</h2>
+            <div class="sub">${user ? "Der Mitglieder-Bereich ist erst ab Rekrut nutzbar. Für Bewerbungen bitte den öffentlichen Bereich verwenden." : "Melde dich zuerst mit Discord an, dann kannst du dich im öffentlichen Bereich bewerben."}</div>
+            ${!user ? `<button class="btn btn-primary" id="ticket-login-prompt" style="width:100%;">Mit Discord anmelden</button>` : ""}
+          </div>
+        </div>`;
+      }
+      if(system === "public"){
+        const isGast = user && user.rank === "Gast";
+        return `
+        <div class="modal-overlay" id="ticket-modal-overlay">
+          <div class="modal modal-wide">
+            <button class="modal-close-x" id="close-ticket-modal">✕</button>
+            <h2>${isGast ? "Bewerbung einreichen" : "Neues Ticket erstellen"}</h2>
+            ${isGast ? `<div class="sub">Als Gast wirst du erst zum Rekrut, sobald ein Admin deine Bewerbung annimmt.</div>` : ""}
+            <div class="field"><label for="tk-pub-title">Titel</label><input id="tk-pub-title" type="text" placeholder="Kurze Zusammenfassung"></div>
+            ${isGast ? `
+            <div class="field"><label for="tk-pub-ingame">Ingame-Name</label><input id="tk-pub-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <div class="field" style="flex:1; min-width:160px;">
+                <label for="tk-pub-klasse">Klasse</label>
+                <select id="tk-pub-klasse">
+                  <option value="" disabled selected>Klasse wählen…</option>
+                  ${state.classes.map(k=>`<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field" style="flex:1; min-width:160px;">
+                <label for="tk-pub-rolle">Rolle</label>
+                <select id="tk-pub-rolle">
+                  <option value="" disabled selected>Rolle wählen…</option>
+                  ${ROLLE_OPTIONS.map(r=>`<option value="${r}">${r}</option>`).join("")}
+                </select>
+              </div>
+            </div>` : ""}
+            <div class="field"><label for="tk-pub-desc">Beschreibung</label><textarea id="tk-pub-desc" placeholder="${isGast ? "Warum möchtest du beitreten?" : "Was ist dein Anliegen?"}"></textarea></div>
+            <button class="btn btn-primary" id="add-public-ticket-btn" style="width:100%;">Ticket absenden</button>
           </div>
         </div>`;
       }
@@ -2039,26 +2121,8 @@
       <div class="modal-overlay" id="ticket-modal-overlay">
         <div class="modal modal-wide">
           <button class="modal-close-x" id="close-ticket-modal">✕</button>
-          <h2>${isGast ? "Bewerbung einreichen" : "Neues Ticket erstellen"}</h2>
-          ${isGast ? `<div class="sub">Als Gast wirst du erst zum Rekrut, sobald ein Admin deine Bewerbung annimmt.</div>` : ""}
+          <h2>Neues Ticket erstellen</h2>
           <div class="field"><label for="tk-title">Titel</label><input id="tk-title" type="text" placeholder="Kurze Zusammenfassung"></div>
-          <div class="field"><label for="tk-ingame">Ingame-Name</label><input id="tk-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <div class="field" style="flex:1; min-width:160px;">
-              <label for="tk-klasse">Klasse</label>
-              <select id="tk-klasse">
-                <option value="" disabled selected>Klasse wählen…</option>
-                ${state.classes.map(k=>`<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("")}
-              </select>
-            </div>
-            <div class="field" style="flex:1; min-width:160px;">
-              <label for="tk-rolle">Rolle</label>
-              <select id="tk-rolle">
-                <option value="" disabled selected>Rolle wählen…</option>
-                ${ROLLE_OPTIONS.map(r=>`<option value="${r}">${r}</option>`).join("")}
-              </select>
-            </div>
-          </div>
           <div class="field"><label for="tk-desc">Beschreibung</label><textarea id="tk-desc" placeholder="Was ist dein Anliegen?"></textarea></div>
           <button class="btn btn-primary" id="add-ticket-btn" style="width:100%;">Ticket absenden</button>
         </div>
@@ -2066,10 +2130,11 @@
     }
 
     // mode === "view"
-    const t = state.tickets.find(x=>x.id===modalState.id);
+    const t = ticketsOf(system).find(x=>x.id===modalState.id);
     if(!t) return "";
-    const authorMember = state.members.find(m=> t.authorId ? m.id===t.authorId : m.name===t.author);
-    const canAccept = admin && !t.accepted && authorMember && authorMember.rank === "Gast" && t.ingameName && t.klasse && t.rolle;
+    const authorMember = t.authorId ? state.members.find(m=>m.id===t.authorId) : state.members.find(m=>m.name===t.author);
+    const canAccept = system==="public" && admin && !t.accepted && authorMember && authorMember.rank === "Gast" && t.ingameName && t.klasse && t.rolle;
+    const canManage = admin; // both boards are admin-managed
     return `
       <div class="modal-overlay" id="ticket-modal-overlay">
         <div class="modal modal-wide">
@@ -2079,13 +2144,13 @@
           ${(t.ingameName || t.klasse || t.rolle) ? `<div class="ticket-meta" style="margin-bottom:10px;">Ingame-Name: ${escapeHtml(t.ingameName||'—')} · Klasse: ${escapeHtml(t.klasse||'—')} · Rolle: ${escapeHtml(t.rolle||'—')}</div>` : ""}
           <p style="font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-bottom:14px;">${escapeHtml(t.desc)}</p>
           ${t.replies.map(r=>`<div class="reply"><div class="who">${escapeHtml(r.by)}</div>${escapeHtml(r.text)}</div>`).join("")}
-          ${admin ? `
+          ${canManage ? `
             <div class="reply-form">
               <input type="text" placeholder="Antwort schreiben…" data-reply-input="${t.id}">
-              <button class="btn btn-ghost btn-small" data-action="reply" data-id="${t.id}">Antworten</button>
+              <button class="btn btn-ghost btn-small" data-action="reply" data-id="${t.id}" data-system="${system}">Antworten</button>
             </div>
             <div class="ticket-actions">
-              <button class="btn btn-ghost btn-small" data-action="toggle-status" data-id="${t.id}">
+              <button class="btn btn-ghost btn-small" data-action="toggle-status" data-id="${t.id}" data-system="${system}">
                 Status: ${nextStatus(t.status)}
               </button>
               ${canAccept ? `<button class="btn btn-primary btn-small" data-action="accept-ticket" data-id="${t.id}">Annehmen (→ Rekrut)</button>` : ""}
@@ -2904,16 +2969,25 @@
   }
 
   function attachTicketEvents(){
+    document.querySelectorAll('[data-action="ticket-tab"]').forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        state.ticketTab = btn.dataset.tab;
+        render();
+      });
+    });
+    const memberTabLogin = document.getElementById("member-tab-login-prompt");
+    if(memberTabLogin){ memberTabLogin.addEventListener("click", ()=> document.getElementById("logout-btn").click()); }
+
     const newTicketBtn = document.getElementById("open-new-ticket-btn");
     if(newTicketBtn){
       newTicketBtn.addEventListener("click", ()=>{
-        state.openTicketModal = {mode:"create"};
+        state.openTicketModal = {system: newTicketBtn.dataset.system, mode:"create"};
         render();
       });
     }
     document.querySelectorAll('[data-action="open-ticket"]').forEach(btn=>{
       btn.addEventListener("click", ()=>{
-        state.openTicketModal = {mode:"view", id: btn.dataset.id};
+        state.openTicketModal = {system: btn.dataset.system, mode:"view", id: btn.dataset.id};
         render();
       });
     });
@@ -2928,6 +3002,46 @@
     if(loginPromptBtn){
       loginPromptBtn.addEventListener("click", ()=> document.getElementById("logout-btn").click());
     }
+
+    // Public ticket creation — no login required. Logged-in Gast users get
+    // the extra Ingame-Name/Klasse/Rolle fields (their application).
+    const addPublicBtn = document.getElementById("add-public-ticket-btn");
+    if(addPublicBtn){
+      addPublicBtn.addEventListener("click", async ()=>{
+        const user = state.currentUser;
+        const isGast = user && user.rank === "Gast";
+        const title = document.getElementById("tk-pub-title").value.trim();
+        const desc = document.getElementById("tk-pub-desc").value.trim();
+        if(!title || !desc){ alert("Bitte Titel und Beschreibung angeben."); return; }
+
+        const ticket = {
+          id:uid(), title, desc,
+          status:"Offen", accepted:false,
+          dateStr: new Date().toLocaleDateString("de-DE"),
+          replies:[]
+        };
+        if(isGast){
+          const ingameName = document.getElementById("tk-pub-ingame").value.trim();
+          const klasse = document.getElementById("tk-pub-klasse").value;
+          const rolle = document.getElementById("tk-pub-rolle").value;
+          if(!ingameName || !klasse || !rolle){
+            alert("Bitte Ingame-Name, Klasse und Rolle angeben, damit deine Bewerbung angenommen werden kann.");
+            return;
+          }
+          Object.assign(ticket, {author:user.name, authorId:user.id, ingameName, klasse, rolle});
+        } else {
+          Object.assign(ticket, {author: user ? user.name : "Anonym", authorId: user ? user.id : null});
+        }
+        const maxNum = state.publicTickets.reduce((m,t)=>Math.max(m, t.num||0), 2000);
+        ticket.num = maxNum + 1;
+        state.publicTickets.unshift(ticket);
+        await savePublicTickets();
+        state.openTicketModal = null;
+        render();
+      });
+    }
+
+    // Member ticket creation — requires login.
     const addBtn = document.getElementById("add-ticket-btn");
     if(addBtn){
       addBtn.addEventListener("click", async ()=>{
@@ -2960,23 +3074,25 @@
         const input = document.querySelector(`[data-reply-input="${btn.dataset.id}"]`);
         const text = input.value.trim();
         if(!text) return;
-        const t = state.tickets.find(x=>x.id===btn.dataset.id);
+        const system = btn.dataset.system || "member";
+        const t = ticketsOf(system).find(x=>x.id===btn.dataset.id);
         t.replies.push({by:state.currentUser.name, text});
-        await saveTickets();
+        await saveTicketsOf(system);
         render();
       });
     });
     document.querySelectorAll('[data-action="toggle-status"]').forEach(btn=>{
       btn.addEventListener("click", async ()=>{
-        const t = state.tickets.find(x=>x.id===btn.dataset.id);
+        const system = btn.dataset.system || "member";
+        const t = ticketsOf(system).find(x=>x.id===btn.dataset.id);
         t.status = nextStatus(t.status);
-        await saveTickets();
+        await saveTicketsOf(system);
         render();
       });
     });
     document.querySelectorAll('[data-action="accept-ticket"]').forEach(btn=>{
       btn.addEventListener("click", async ()=>{
-        const t = state.tickets.find(x=>x.id===btn.dataset.id);
+        const t = state.publicTickets.find(x=>x.id===btn.dataset.id);
         if(!t) return;
         const member = state.members.find(m=> t.authorId ? m.id===t.authorId : m.name===t.author);
         if(!member){ alert("Mitglied nicht gefunden."); return; }
@@ -2986,7 +3102,7 @@
         t.accepted = true;
         t.status = "Geschlossen";
         await saveMembers();
-        await saveTickets();
+        await savePublicTickets();
         render();
       });
     });
