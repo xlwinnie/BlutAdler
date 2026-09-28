@@ -2094,7 +2094,6 @@
             <h2>${isGast ? "Bewerbung einreichen" : "Neues Ticket erstellen"}</h2>
             ${isGast ? `<div class="sub">Als Gast wirst du erst zum Rekrut, sobald ein Admin deine Bewerbung annimmt.</div>` : ""}
             <div class="field"><label for="tk-pub-title">Titel</label><input id="tk-pub-title" type="text" placeholder="Kurze Zusammenfassung"></div>
-            ${isGast ? `
             <div class="field"><label for="tk-pub-ingame">Ingame-Name</label><input id="tk-pub-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
               <div class="field" style="flex:1; min-width:160px;">
@@ -2111,7 +2110,7 @@
                   ${ROLLE_OPTIONS.map(r=>`<option value="${r}">${r}</option>`).join("")}
                 </select>
               </div>
-            </div>` : ""}
+            </div>
             <div class="field"><label for="tk-pub-desc">Beschreibung</label><textarea id="tk-pub-desc" placeholder="${isGast ? "Warum möchtest du beitreten?" : "Was ist dein Anliegen?"}"></textarea></div>
             <button class="btn btn-primary" id="add-public-ticket-btn" style="width:100%;">Ticket absenden</button>
           </div>
@@ -2123,6 +2122,7 @@
           <button class="modal-close-x" id="close-ticket-modal">✕</button>
           <h2>Neues Ticket erstellen</h2>
           <div class="field"><label for="tk-title">Titel</label><input id="tk-title" type="text" placeholder="Kurze Zusammenfassung"></div>
+          <div class="field"><label for="tk-ingame">Ingame-Name</label><input id="tk-ingame" type="text" placeholder="Dein Charaktername in Aion 2"></div>
           <div class="field"><label for="tk-desc">Beschreibung</label><textarea id="tk-desc" placeholder="Was ist dein Anliegen?"></textarea></div>
           <button class="btn btn-primary" id="add-ticket-btn" style="width:100%;">Ticket absenden</button>
         </div>
@@ -3011,24 +3011,24 @@
         const user = state.currentUser;
         const isGast = user && user.rank === "Gast";
         const title = document.getElementById("tk-pub-title").value.trim();
+        const ingameName = document.getElementById("tk-pub-ingame").value.trim();
+        const klasse = document.getElementById("tk-pub-klasse").value;
+        const rolle = document.getElementById("tk-pub-rolle").value;
         const desc = document.getElementById("tk-pub-desc").value.trim();
         if(!title || !desc){ alert("Bitte Titel und Beschreibung angeben."); return; }
+        if(isGast && (!ingameName || !klasse || !rolle)){
+          alert("Bitte Ingame-Name, Klasse und Rolle angeben, damit deine Bewerbung angenommen werden kann.");
+          return;
+        }
 
         const ticket = {
-          id:uid(), title, desc,
+          id:uid(), title, desc, ingameName, klasse, rolle,
           status:"Offen", accepted:false,
           dateStr: new Date().toLocaleDateString("de-DE"),
           replies:[]
         };
         if(isGast){
-          const ingameName = document.getElementById("tk-pub-ingame").value.trim();
-          const klasse = document.getElementById("tk-pub-klasse").value;
-          const rolle = document.getElementById("tk-pub-rolle").value;
-          if(!ingameName || !klasse || !rolle){
-            alert("Bitte Ingame-Name, Klasse und Rolle angeben, damit deine Bewerbung angenommen werden kann.");
-            return;
-          }
-          Object.assign(ticket, {author:user.name, authorId:user.id, ingameName, klasse, rolle});
+          Object.assign(ticket, {author:user.name, authorId:user.id});
         } else {
           Object.assign(ticket, {author: user ? user.name : "Anonym", authorId: user ? user.id : null});
         }
@@ -3046,20 +3046,13 @@
     if(addBtn){
       addBtn.addEventListener("click", async ()=>{
         const title = document.getElementById("tk-title").value.trim();
-        const desc = document.getElementById("tk-desc").value.trim();
         const ingameName = document.getElementById("tk-ingame").value.trim();
-        const klasse = document.getElementById("tk-klasse").value;
-        const rolle = document.getElementById("tk-rolle").value;
+        const desc = document.getElementById("tk-desc").value.trim();
         if(!title || !desc){ alert("Bitte Titel und Beschreibung angeben."); return; }
-        if(state.currentUser.rank === "Gast" && (!ingameName || !klasse || !rolle)){
-          alert("Bitte Ingame-Name, Klasse und Rolle angeben, damit deine Bewerbung angenommen werden kann.");
-          return;
-        }
         const maxNum = state.tickets.reduce((m,t)=>Math.max(m, t.num||0), 1000);
         state.tickets.unshift({
-          id:uid(), num:maxNum+1, title, desc,
+          id:uid(), num:maxNum+1, title, desc, ingameName,
           author:state.currentUser.name, authorId:state.currentUser.id,
-          ingameName, klasse, rolle,
           status:"Offen", accepted:false,
           dateStr: new Date().toLocaleDateString("de-DE"),
           replies:[]
