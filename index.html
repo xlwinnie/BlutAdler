@@ -686,6 +686,9 @@
   .equip-label{font-size:11px; color:var(--text-dim);}
   .equip-value{font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .equip-slot.filled .equip-value{color:#ffcfc9;}
+  .rarity-dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle;}
+  .rarity-epic{background:#a855f7;}
+  .rarity-unique{background:#f5a623;}
   .silhouette{
     flex-shrink:0; width:170px; display:flex; align-items:center; justify-content:center;
     background:radial-gradient(circle at 50% 35%, rgba(255,138,128,0.1), transparent 70%);
@@ -756,6 +759,98 @@
     -webkit-background-clip: text;
     background-clip: text;
   }
+
+  /* ---------- Neue Bereiche: Anmeldung, Roster, Loot, Community, Profil ---------- */
+  .link-btn{all:unset; cursor:pointer; color:var(--red-light); font-size:12.5px; text-decoration:underline;}
+  .link-btn:hover{filter:brightness(1.2);}
+  .event-row-wide .event-body{flex:1; min-width:0;}
+  .event-admin-actions{display:flex; flex-direction:column; gap:6px; flex-shrink:0;}
+  .signup-box{margin-top:12px; padding:12px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px;}
+  .signup-summary{font-size:13px; font-weight:600; display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;}
+  .role-chip{background:rgba(255,255,255,0.07); border-radius:20px; padding:2px 9px; font-size:11.5px; font-weight:600;}
+  .signup-actions{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;}
+  .signup-actions select{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#fff; border-radius:8px; padding:6px 8px; font-size:12.5px;}
+  .signup-char-one, .signup-state, .signup-hint{font-size:12.5px; color:var(--text-dim);}
+  .participants{margin-top:10px; display:flex; flex-direction:column; gap:10px;}
+  .part-title{font-size:12px; font-weight:700; color:var(--text-dim); margin-bottom:4px; letter-spacing:0.3px;}
+  .part-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .part-chip{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); border-radius:16px; padding:3px 10px; font-size:12px;}
+  .part-chip small, .attend-row small{color:var(--text-dim);}
+  .attend-row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:4px 0; font-size:13px;}
+  .vote-box{margin:12px 0; padding:12px 14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); border-radius:12px;}
+  .vote-actions{display:flex; gap:8px; margin-bottom:6px;}
+  .vote-names{font-size:12px; color:var(--text-dim);}
+
+  .countdown-panel{text-align:center; padding:26px 24px;}
+  .countdown-label{font-size:11px; letter-spacing:1.5px; color:var(--text-dim); text-transform:uppercase; margin-bottom:8px;}
+  .countdown-name{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:800; margin-bottom:4px;}
+  .countdown-when{font-size:13.5px; color:var(--text-dim); margin-bottom:14px;}
+  .countdown-timer{font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:800; color:var(--red-light);}
+
+  .roster-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:14px;}
+  .roster-card{background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px; text-align:center;}
+  .roster-icon{font-size:20px;}
+  .roster-num{font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:800; color:var(--red-light);}
+  .roster-label{font-size:12.5px; font-weight:700;}
+  .roster-sub{font-size:11px; color:var(--text-dim); margin-top:2px;}
+  .roster-classes{display:flex; flex-wrap:wrap; gap:6px;}
+  .rank-list{display:flex; flex-direction:column; gap:6px;}
+  .rank-list-row{display:flex; align-items:center; gap:12px; padding:9px 12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px; font-size:13.5px;}
+  .rank-pos{font-weight:800; color:var(--red-light); min-width:34px;}
+  .rank-name{flex:1; min-width:0;}
+  .rank-name small{display:block; color:var(--text-dim); font-size:11.5px;}
+  .rank-score{font-family:'Space Grotesk',sans-serif; font-weight:800;}
+
+  .wish-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .wish-chip{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:4px 10px; font-size:12.5px;}
+  .wish-x{all:unset; cursor:pointer; margin-left:4px; color:var(--text-dim); font-size:11px;}
+  .wish-x:hover{color:#ff9aa8;}
+
+  .activity-list{display:flex; flex-direction:column; max-height:340px; overflow-y:auto; scrollbar-width:none;}
+  .activity-list::-webkit-scrollbar{display:none;}
+  .activity-row{display:grid; grid-template-columns:130px 150px 1fr; gap:10px; padding:8px 4px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:12.5px;}
+  .activity-ts{color:var(--text-dim);}
+  .activity-actor{font-weight:600;}
+  @media (max-width:760px){ .activity-row{grid-template-columns:1fr;} }
+
+  .loot-list{display:flex; flex-direction:column;}
+  .loot-row{display:flex; align-items:center; gap:14px; padding:12px 4px; border-bottom:1px solid rgba(255,255,255,0.06);}
+  .loot-row:last-child{border-bottom:none;}
+  .loot-main{flex:1; min-width:0;}
+  .loot-item{font-weight:700; font-size:14px;}
+  .loot-meta{font-size:12px; color:var(--text-dim); margin-top:2px;}
+  .loot-date{font-size:12px; color:var(--text-dim); flex-shrink:0;}
+
+  .faq-item{border-bottom:1px solid rgba(255,255,255,0.07); padding:12px 2px;}
+  .faq-item:last-child{border-bottom:none;}
+  .faq-item summary{cursor:pointer; font-weight:700; font-size:14px;}
+  .faq-item p{margin-top:8px; font-size:13.5px; line-height:1.6; color:var(--text-dim);}
+  .gallery-head{margin-bottom:14px;}
+  .gallery-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px;}
+  .gallery-thumb{all:unset; cursor:pointer; display:block; aspect-ratio:16/10; border-radius:12px; overflow:hidden; border:1px solid var(--panel-border); background:rgba(0,0,0,0.3);}
+  .gallery-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .gallery-thumb:hover{border-color:var(--red-mid);}
+  .modal-gallery{max-width:900px; position:relative;}
+  .gallery-full{width:100%; max-height:70vh; object-fit:contain; border-radius:10px; background:#000;}
+  .gallery-caption{margin-top:10px; font-weight:700;}
+  .gallery-meta{font-size:12px; color:var(--text-dim);}
+
+  .poll{margin-bottom:16px;}
+  .poll-q{font-size:15px; font-weight:700; margin-bottom:12px;}
+  .poll-opt{all:unset; box-sizing:border-box; width:100%; position:relative; cursor:pointer; display:flex; justify-content:space-between; gap:10px; padding:10px 14px; margin-bottom:8px; border:1px solid rgba(255,255,255,0.1); border-radius:10px; overflow:hidden; font-size:13.5px;}
+  .poll-opt[disabled]{cursor:default; opacity:0.8;}
+  .poll-opt.mine{border-color:var(--red-mid);}
+  .poll-bar{position:absolute; left:0; top:0; bottom:0; background:rgba(228,5,45,0.22);}
+  .poll-text, .poll-count{position:relative;}
+  .poll-count{color:var(--text-dim); font-size:12px;}
+  .poll-foot{font-size:12px; color:var(--text-dim);}
+
+  #profile-screen{min-height:100vh; padding:32px 20px; position:relative; z-index:2;}
+  .profile-card{max-width:760px; margin:0 auto;}
+  .profile-head{display:flex; align-items:center; gap:16px; margin-bottom:20px;}
+  .profile-avatar{width:64px; height:64px; border-radius:50%; object-fit:cover;}
+  .profile-gear{display:flex; flex-direction:column; gap:4px;}
+  .profile-slot{display:flex; justify-content:space-between; gap:12px; padding:7px 10px; background:rgba(255,255,255,0.03); border-radius:8px; font-size:13px;}
 </style>
 </head>
 
@@ -834,6 +929,8 @@
 <!-- ================= APP ================= -->
 <div id="yt-player-container" style="position:fixed; width:0; height:0; overflow:hidden; opacity:0; pointer-events:none;" aria-hidden="true"></div>
 
+<div id="profile-screen" style="display:none;"></div>
+
 <div id="app-screen">
   <div class="shell">
     <div class="main" id="main"></div>
@@ -877,13 +974,19 @@
   }
   const DISCORD_SESSION_KEY = "blutadler_discord_session";
 
-  /* ---------------- Storage shim ----------------
-     window.storage only exists inside Claude's own artifact preview — it is
-     NOT a real browser API, so it's undefined on GitHub Pages (or anywhere
-     else). This replaces it with an equivalent that talks to the worker's
-     /storage/* endpoints (backed by Cloudflare KV), using the exact same
-     get/set/delete/list(key, shared) shape so nothing else in this file has
-     to change. */
+  /* ---------------- Auth + Storage shim ----------------
+     window.storage existiert nur in Claudes Artefakt-Vorschau und ist KEIN echter
+     Browser-Standard. Diese Ersatz-Implementierung spricht mit dem Worker
+     (/storage/*, Cloudflare KV) und schickt das signierte Login-Token mit. Der
+     Worker entscheidet serverseitig, was jeder Besucher lesen/schreiben darf —
+     Rechte im Browser sind nur noch Komfort (Buttons ein-/ausblenden). */
+  let authToken = null;
+  function tokenExpired(tok){
+    try{
+      const p = JSON.parse(atob(String(tok).split(".")[0].replace(/-/g,"+").replace(/_/g,"/")));
+      return !p.exp || p.exp < Date.now();
+    }catch(e){ return true; }
+  }
   (function installStorageShim(){
     async function call(path, body){
       const action = path.split("/")[2];
@@ -891,25 +994,23 @@
         throw new Error(`Storage ${action} failed: workerUrl not configured in DISCORD_CONFIG`);
       }
       const base = DISCORD_CONFIG.workerUrl.replace(/\/$/, "");
+      const headers = {"Content-Type": "application/json"};
+      if(authToken) headers.Authorization = "Bearer " + authToken;
       let res;
       try{
-        res = await fetch(base + path, {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(body)
-        });
+        res = await fetch(base + path, {method: "POST", headers, body: JSON.stringify(body)});
       }catch(networkErr){
-        // fetch() itself throws on network failure OR a CORS rejection —
-        // both look identical to JS, so we can't tell them apart here.
         throw new Error(`Storage ${action} failed: Worker nicht erreichbar (${base}). Prüfe workerUrl, ob der Worker deployed ist, und CORS (SITE_URL muss zu dieser Seite passen).`);
       }
       if(res.status === 404) throw new Error("Storage get failed: Key not found");
+      if(res.status === 401){
+        if(window.__onAuthExpired) window.__onAuthExpired();
+        throw new Error(`Storage ${action} failed: Unauthorized`);
+      }
+      if(res.status === 403) throw new Error(`Storage ${action} failed: Forbidden`);
       const contentType = res.headers.get("content-type") || "";
       if(!contentType.includes("application/json")){
-        // The worker responded, but not with our /storage/* JSON shape —
-        // almost always means the deployed worker still has the old code
-        // (before the /storage endpoints existed).
-        throw new Error(`Storage ${action} failed: Worker-Antwort ist kein JSON. Ist worker.js mit den /storage-Endpunkten wirklich deployed?`);
+        throw new Error(`Storage ${action} failed: Worker-Antwort ist kein JSON. Ist die aktuelle worker.js wirklich deployed?`);
       }
       if(!res.ok){
         let detail = "";
@@ -920,23 +1021,16 @@
     }
     window.storage = {
       get: (key, shared) => call("/storage/get", {key, shared}),
-      set: (key, value, shared) => call("/storage/set", {key, value, shared}),
+      set: (key, value, shared, extra) => call("/storage/set", Object.assign({key, value, shared}, extra || {})),
       delete: (key, shared) => call("/storage/delete", {key, shared}),
       list: (prefix, shared) => call("/storage/list", {prefix, shared})
     };
   })();
 
-  // Surfaces a single, visible warning the first time ANY save silently
-  // fails, instead of the previous behavior of swallowing every storage
-  // error — that's exactly what made "changes keep resetting" invisible.
-  let storageWarningShown = false;
-  function reportStorageFailure(context, err){
-    console.error(`[Speichern fehlgeschlagen: ${context}]`, err);
-    if(storageWarningShown) return;
-    storageWarningShown = true;
+  function showTopBanner(text){
     const banner = document.createElement("div");
     banner.style.cssText = "position:fixed; top:0; left:0; right:0; z-index:9999; background:#7a0018; color:#fff; padding:12px 18px; font:600 13px/1.4 Inter,sans-serif; text-align:center;";
-    banner.textContent = `⚠ Speichern schlägt fehl (${context}): ${err && err.message ? err.message : err}. Änderungen gehen beim Neuladen verloren.`;
+    banner.textContent = text;
     const closeBtn = document.createElement("span");
     closeBtn.textContent = " ✕";
     closeBtn.style.cssText = "cursor:pointer; margin-left:10px; opacity:0.8;";
@@ -944,6 +1038,29 @@
     banner.appendChild(closeBtn);
     document.body.prepend(banner);
   }
+  let storageWarningShown = false;
+  function isForbiddenError(e){ return !!e && /forbidden|unauthorized/i.test(e.message || ""); }
+  function reportStorageFailure(context, err){
+    console.error(`[Speichern fehlgeschlagen: ${context}]`, err);
+    if(storageWarningShown) return;
+    storageWarningShown = true;
+    const why = isForbiddenError(err)
+      ? "Dafür fehlt dir die Berechtigung (oder du bist nicht angemeldet)."
+      : `${err && err.message ? err.message : err}. Änderungen gehen beim Neuladen verloren.`;
+    showTopBanner(`⚠ Speichern nicht möglich (${context}): ${why}`);
+  }
+  let authExpiredHandled = false;
+  window.__onAuthExpired = function(){
+    if(authExpiredHandled) return;
+    authExpiredHandled = true;
+    authToken = null;
+    try{ localStorage.removeItem(DISCORD_SESSION_KEY); }catch(e){}
+    showTopBanner("Deine Sitzung ist abgelaufen oder ungültig — bitte melde dich erneut an.");
+    if(state.currentUser){
+      state.currentUser = null;
+      reloadAllData().then(()=>{ state.view = "home"; render(); });
+    }
+  };
 
   /* ---------------- State ---------------- */
   let state = {
@@ -965,7 +1082,14 @@
     music: null,
     musicStarted: false,
     openTicketModal: null,   // null | {system:"public"|"member", mode:"create"} | {system, mode:"view", id}
-    openEventModal: false
+    openEventModal: false,
+    signups: {},            // { eventId: [ {memberId, name, charId, charName, klasse, rolle, status:"zu"|"ab", ts, attended?} ] }
+    votes: {},              // { ticketId: { memberId: "yes"|"no" } }  (nur Offiziere)
+    polls: [], pollvotes: {}, loot: [], gallery: [], faq: [], activity: [],
+    communityTab: "faq",
+    expandedEvents: {}, showPastEvents: false, attendanceOpen: {},
+    openLootModal: false, openPollModal: false, openGalleryItem: null, openFaqEdit: false,
+    profileView: null
   };
 
   const RANK_LABEL = {Leader:"Leader", CoLeader:"Co-Leader", Offizier:"Offizier", Mitglied:"Mitglied", Rekrut:"Rekrut", Gast:"Gast"};
@@ -978,14 +1102,14 @@
     Sonstiges: {label:"Sonstiges", icon:"✦"}
   };
   const EVENT_TEMPLATES = [
-    {name:"Draupnir-Höhle", typ:"Dungeon", players:"6 Spieler"},
-    {name:"Tempel des Udas", typ:"Dungeon", players:"6 Spieler"},
-    {name:"Azoturan-Festung", typ:"Dungeon", players:"6 Spieler"},
-    {name:"Theobomos-Geheimlabor", typ:"Dungeon", players:"6 Spieler"},
-    {name:"Feuertempel", typ:"Dungeon", players:"6 Spieler"},
-    {name:"Padmarashkas Höhle", typ:"Raid", players:"12–24 Spieler"},
-    {name:"Festung Tiamat", typ:"Raid", players:"24 Spieler"},
-    {name:"Beshmundir-Tempel", typ:"Raid", players:"12 Spieler"}
+    {name:"Draupnir-Höhle", typ:"Dungeon", players:"6 Spieler", max:6},
+    {name:"Tempel des Udas", typ:"Dungeon", players:"6 Spieler", max:6},
+    {name:"Azoturan-Festung", typ:"Dungeon", players:"6 Spieler", max:6},
+    {name:"Theobomos-Geheimlabor", typ:"Dungeon", players:"6 Spieler", max:6},
+    {name:"Feuertempel", typ:"Dungeon", players:"6 Spieler", max:6},
+    {name:"Padmarashkas Höhle", typ:"Raid", players:"12–24 Spieler", max:24},
+    {name:"Festung Tiamat", typ:"Raid", players:"24 Spieler", max:24},
+    {name:"Beshmundir-Tempel", typ:"Raid", players:"12 Spieler", max:12}
   ];
 
   const EQUIP_SLOTS = [
@@ -1007,16 +1131,20 @@
     {key:"earring2", label:"Ohrring (2)", icon:"💎", side:"right"}
   ];
 
-  // Curated item catalog based on AION 2's official item categories/rarity tiers
-  // (Rüstungs-/Waffentypen & Seltenheitsstufen laut taiwanesischer Item-Datenbank).
-  // Kein vollständiger Live-Abgleich möglich (10.000+ Items im Spiel) - daher
-  // repräsentative Auswahl pro Slot, plus "Eigener Name" für alles Weitere.
-  const ITEM_TIERS = ["Gewöhnlich","Selten","Vermächtnis","Einzigartig","Heldenhaft"];
-  const RAID_PREFIXES = ["Ladra","Draupnir","Fire Temple","Vasharti"];
-  function buildOptions(baseName){
-    const opts = ITEM_TIERS.map(t=>`${baseName} (${t})`);
-    opts.push(`${RAID_PREFIXES[0]}-${baseName} (Heldenhaft)`);
-    opts.push(`${RAID_PREFIXES[1]}-${baseName} (Heldenhaft)`);
+  // Item-Katalog mit echten AION-2-Set-Namen ab Stufe Epic aufwärts, recherchiert
+  // aus öffentlichen Item-Datenbanken (u. a. aion2.gaming.tools). Direkt bestätigt
+  // sind die Set-Namen selbst, die Waffen-Reihen und "Greaves" (Beinschutz) als
+  // Slot-Suffix; die übrigen Rüstungs-Slot-Namen folgen demselben Set-Name+Slot-
+  // Muster, sind für diese Slots aber nicht einzeln aus der Datenbank bestätigt.
+  // Echte Spielsymbole/-icons sind urheberrechtlich geschützt und können hier
+  // nicht eingebunden werden — die farbigen Punkte markieren stattdessen nur die
+  // Stufe (Epic/Unique).
+  const UNIQUE_SETS = ["Abyssal","Argo","Bakarma","Courage"];
+  const EPIC_SETS = ["Anguish","Ansas","Artisan's Orichalcum","Aulla","Aullamu","Avenger","Axios","Barthien","Black Claw","Bloodthirsty","Corrupted Judicator"];
+  function buildOptions(slotSuffix){
+    const opts = [];
+    UNIQUE_SETS.forEach(s=> opts.push(`${s} ${slotSuffix} (Unique)`));
+    EPIC_SETS.forEach(s=> opts.push(`${s} ${slotSuffix} (Epic)`));
     return opts;
   }
   const ITEM_CATALOG = {
@@ -1024,18 +1152,23 @@
     shoulder: buildOptions("Schulterplatten"),
     chest: buildOptions("Brustpanzer"),
     gloves: buildOptions("Handschuhe"),
-    legs: buildOptions("Beinschutz"),
+    legs: buildOptions("Greaves"),
     boots: buildOptions("Stiefel"),
     cloak: buildOptions("Umhang"),
-    necklace: buildOptions("Kette"),
-    ring1: buildOptions("Ring"),
-    ring2: buildOptions("Ring"),
+    necklace: ["Splendent Ebony Dragon Lord Necklace (Unique)", ...buildOptions("Kette")],
+    ring1: ["Liberator Ring (Unique)", "High Commander Lagta Ring (Unique)", ...buildOptions("Ring")],
+    ring2: ["Liberator Ring (Unique)", "High Commander Lagta Ring (Unique)", ...buildOptions("Ring")],
     earring1: buildOptions("Ohrring"),
     earring2: buildOptions("Ohrring"),
-    belt: buildOptions("Armreif"),
-    wings: ["Novizen-Flügel (Gewöhnlich)","Kriegerflügel (Selten)","Erzengelflügel (Vermächtnis)","Draupnir-Flügel (Einzigartig)","Ladra-Flügel (Heldenhaft)"],
-    mainhand: ["Langschwert (Selten)","Großschwert (Vermächtnis)","Dolche (Einzigartig)","Bogen (Heldenhaft)","Zauberbuch (Selten)","Zauberorb (Vermächtnis)","Streitkolben (Gewöhnlich)","Zauberstab (Einzigartig)","Faustwaffen (Heldenhaft)","Ladra-Großschwert (Heldenhaft)"],
-    offhand: ["Schild (Selten)","Zauberorb (Vermächtnis)","Zauberbuch (Einzigartig)","Vambrace (Gewöhnlich)","Draupnir-Schild (Heldenhaft)"]
+    belt: buildOptions("Gürtel"),
+    wings: UNIQUE_SETS.map(s=>`${s} Flügel (Unique)`).concat(EPIC_SETS.map(s=>`${s} Flügel (Epic)`)),
+    mainhand: [
+      "Abyssal Bogen (Unique)","Abyssal Claymore (Unique)","Abyssal Dolch (Unique)","Abyssal Langschwert (Unique)",
+      "Abyssal Streitkolben (Unique)","Abyssal Orb (Unique)","Abyssal Zauberbuch (Unique)","Abyssal Stab (Unique)",
+      "Anguish Bogen (Epic)","Anguish Dolch (Epic)","Anguish Langschwert (Epic)",
+      "Artisan's Asvata (Epic)","Artisan's Orichalcum-Waffe (Epic)"
+    ],
+    offhand: ["Abyssal Guard (Unique)","Anguish Guard (Epic)", ...buildOptions("Guard")]
   };
 
   // Grober Charakter-Archetyp je Hauptklasse für die (original gezeichnete) Silhouette
@@ -1055,6 +1188,61 @@
   // public Dashboard + Tickets areas.
   function hasFullAccess(user){
     return !!user && user.rank !== "Gast";
+  }
+
+  const OFFICER_RANKS = ["Offizier","CoLeader","Leader"];
+  function isOfficer(user){ return !!user && OFFICER_RANKS.includes(user.rank); }
+  const ROLLE_ICON = {Tank:"🛡️", Heiler:"💚", DPS:"⚔️", Support:"✨"};
+
+  // Alle Item-Namen des Gear-Builders (für Wunschliste/Loot-Eingabe)
+  const ALL_ITEMS = Array.from(new Set(Object.values(ITEM_CATALOG).flat()));
+  // Gear-Score: je ausgerüstetem Teil nach Stufe (Itemstufen der Beispielwaffen aus der Item-Datenbank:
+  // Epic 40, Unique 86). Eigene/unbekannte Items zählen pauschal 10.
+  const TIER_SCORE = {Unique:86, Epic:40};
+  function itemScore(name){
+    if(!name) return 0;
+    const m = String(name).match(/\((Unique|Epic)\)\s*$/);
+    return m ? TIER_SCORE[m[1]] : 10;
+  }
+  function gearScore(ch){
+    const eq = (ch && ch.equipment) || {};
+    return Object.values(eq).reduce((sum,v)=>sum+itemScore(v), 0);
+  }
+  function rarityDotHtml(val){
+    if(/\(Unique\)/.test(val||"")) return `<span class="rarity-dot rarity-unique" title="Unique"></span>`;
+    if(/\(Epic\)/.test(val||"")) return `<span class="rarity-dot rarity-epic" title="Epic"></span>`;
+    return "";
+  }
+
+  // Event-Zeiten sind Gildenzeit (Europe/Berlin), unabhängig von der Zeitzone des Betrachters.
+  function berlinOffsetMs(utcMs){
+    const dtf = new Intl.DateTimeFormat("en-US", {timeZone:"Europe/Berlin", hourCycle:"h23", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"});
+    const p = {};
+    dtf.formatToParts(new Date(utcMs)).forEach(x=>{ p[x.type] = x.value; });
+    return Date.UTC(+p.year, +p.month-1, +p.day, +p.hour, +p.minute, +p.second) - utcMs;
+  }
+  function berlinToUtcMs(dateStr, timeStr){
+    const [y,mo,d] = String(dateStr).split("-").map(Number);
+    const [h,mi] = String(timeStr || "20:00").split(":").map(Number);
+    const naive = Date.UTC(y, mo-1, d, h, mi || 0);
+    let guess = naive;
+    for(let i=0;i<2;i++) guess = naive - berlinOffsetMs(guess);
+    return guess;
+  }
+  function eventStartMs(ev){ return berlinToUtcMs(ev.date, ev.time || "20:00"); }
+  function addDaysISO(dateStr, n){
+    const d = new Date(dateStr + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0,10);
+  }
+  function formatCountdown(ms){
+    if(ms <= 0) return "läuft gerade";
+    const total = Math.floor(ms/1000);
+    const d = Math.floor(total/86400), h = Math.floor(total%86400/3600), m = Math.floor(total%3600/60), sec = total%60;
+    return (d ? d + " Tg " : "") + (d || h ? h + " Std " : "") + m + " Min" + (d ? "" : " " + sec + " Sek");
+  }
+  function formatDateTime(ts){
+    return new Date(ts).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit"});
   }
 
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -1203,17 +1391,8 @@
       }catch(err){
         lastError = (err && err.message) || String(err);
       }
+      if(isForbiddenError({message:lastError})) break;   // fehlende Berechtigung wird durch Wiederholen nicht besser
       if(a < attempts-1) await wait(500 * (a+1)); // steigende Pause vor erneutem Versuch
-    }
-    // The shared store is failing consistently (not just intermittently) —
-    // this happens even for tiny payloads, so retries alone won't fix it.
-    // Fall back to personal (non-shared) storage so the feature at least
-    // works for the current browser, and flag that it isn't shared.
-    if(shared){
-      try{
-        const res = await window.storage.set(key, value, false);
-        if(res) return { ok:true, usedShared:false, fellBack:true, error:lastError };
-      }catch(err){ /* fall through to failure below */ }
     }
     return { ok:false, error: lastError };
   }
@@ -1342,34 +1521,38 @@
   function isNotFoundError(e){
     return e && /key not found/i.test(e.message || "");
   }
+  const LOAD_KEYS = ["members","classes","events","tickets","publicTickets","signups","votes","polls","pollvotes","loot","gallery","faq","activity","news","stats"];
+  const FAQ_DEFAULTS = [
+    {id:"faqd0001", q:"Wie bewerbe ich mich bei BlutAdler?", a:"Melde dich mit Discord an und reiche unter „Tickets → Öffentlich“ eine Bewerbung mit Ingame-Name, Klasse und Rolle ein. Ein Admin nimmt sie an — dann bist du Rekrut und siehst alle Bereiche."},
+    {id:"faqd0002", q:"Welche Ränge gibt es?", a:"Gast → Rekrut → Mitglied → Offizier → Co-Leader → Leader. Ab Rekrut hast du Zugriff auf Member, Kalender und Loot."},
+    {id:"faqd0003", q:"Wann sind die Raids?", a:"Alle Termine stehen im Kalender (nur für Rekruten und höher). Dort kannst du auch mit deinem Charakter zu- oder absagen."},
+    {id:"faqd0004", q:"Wie verteilen wir Loot?", a:"Der Loot-Verlauf unter „Loot“ zeigt, wer was bekommen hat. Bei Fragen oder Streit bitte ein Ticket im Mitglieder-Bereich eröffnen."}
+  ];
+  const syncedIds = {};   // zuletzt bekannte IDs je Schlüssel, damit gelöschte Einträge dem Server gemeldet werden können
+  function rememberSynced(key, v){
+    if(Array.isArray(v)) syncedIds[key] = new Set(v.map(x=>x && x.id).filter(Boolean));
+  }
+  async function readKey(key){
+    try{
+      const r = await window.storage.get(key, true);
+      const v = r ? JSON.parse(r.value) : null;
+      rememberSynced(key, v);
+      return {ok:true, value:v};
+    }catch(e){
+      if(!isNotFoundError(e) && !isForbiddenError(e)) reportStorageFailure(key + " laden", e);
+      return {ok:false, value:null};
+    }
+  }
   async function loadAll(){
-    try{
-      const m = await window.storage.get("members", true);
-      state.members = m ? JSON.parse(m.value) : null;
-    }catch(e){ state.members = null; if(!isNotFoundError(e)) reportStorageFailure("Mitglieder laden", e); }
-    try{
-      const c = await window.storage.get("classes", true);
-      state.classes = c ? JSON.parse(c.value) : null;
-    }catch(e){ state.classes = null; if(!isNotFoundError(e)) reportStorageFailure("Klassen laden", e); }
-    try{
-      const ev = await window.storage.get("events", true);
-      state.events = ev ? JSON.parse(ev.value) : null;
-    }catch(e){ state.events = null; if(!isNotFoundError(e)) reportStorageFailure("Kalender laden", e); }
-    try{
-      const t = await window.storage.get("tickets", true);
-      state.tickets = t ? JSON.parse(t.value) : null;
-    }catch(e){ state.tickets = null; if(!isNotFoundError(e)) reportStorageFailure("Tickets laden", e); }
-    try{
-      const pt = await window.storage.get("publicTickets", true);
-      state.publicTickets = pt ? JSON.parse(pt.value) : null;
-    }catch(e){ state.publicTickets = null; if(!isNotFoundError(e)) reportStorageFailure("Öffentliche Tickets laden", e); }
+    // Alles parallel laden; nicht erlaubte Schlüssel (403) und fehlende (404) bleiben still leer.
+    const results = await Promise.all(LOAD_KEYS.map(readKey));
+    const R = {};
+    LOAD_KEYS.forEach((k,i)=>{ R[k] = results[i].value; });
+
+    // Musik (öffentlich)
     try{
       let mu = null;
-      try{ mu = await window.storage.get("music", true); }
-      catch(e){ /* not found or shared read failing — try personal fallback below */ }
-      if(!mu){
-        try{ mu = await window.storage.get("music", false); }catch(e){ /* nothing saved there either */ }
-      }
+      try{ mu = await window.storage.get("music", true); }catch(e){}
       const meta = mu ? JSON.parse(mu.value) : null;
       state.music = {
         volume: meta ? (meta.volume ?? 15) : 15,
@@ -1378,16 +1561,14 @@
         chunkCount: meta ? (meta.chunkCount || 0) : 0,
         url: meta && !meta.chunked ? (meta.externalUrl || "") : "",
         youtubeId: meta ? (meta.youtubeId || "") : "",
-        sharedOk: meta ? (meta.sharedOk !== false) : true
+        sharedOk: true
       };
       if(!state.music.youtubeId && state.music.chunked && state.music.chunkCount > 0){
         let combined = "";
         let ok = true;
         for(let i=0;i<state.music.chunkCount;i++){
           try{
-            let part = null;
-            try{ part = await window.storage.get(`music_chunk_${i}`, true); }catch(e){}
-            if(!part){ try{ part = await window.storage.get(`music_chunk_${i}`, false); }catch(e){} }
+            const part = await window.storage.get(`music_chunk_${i}`, true);
             if(!part){ ok = false; break; }
             combined += part.value;
           }catch(e){ ok = false; break; }
@@ -1396,128 +1577,92 @@
         if(!ok) console.error("Konnte gespeichertes Lied nicht vollständig laden (fehlender Chunk).");
       }
     }catch(e){
-      const msg = (e && e.message) || String(e);
-      if(!/not found/i.test(msg)) console.error("Fehler beim Laden der Musik-Einstellungen:", e);
-      state.music = null;
-    }
-    if(!state.music){
       state.music = {url:"", volume:15, filename:"", chunked:false, chunkCount:0, youtubeId:"", sharedOk:true};
-      await saveMusicMeta();
     }
 
-    if(!state.classes){
-      state.classes = ["Templer","Gladiator","Assassine","Ranger","Zauberer","Geistmeister","Kleriker","Kantor"];
-      await saveClasses();
-    }
-    if(!state.members){
-      state.members = [
-        {id:uid(), name:"Ragnar Sturmklinge", rank:"Leader", characters:[
-          {id:uid(), name:"Ragnar Sturmklinge", klasse:"Templer", rolle:"Tank", equipment:{}}
-        ]},
-        {id:uid(), name:"Elyndra Nachtblut", rank:"CoLeader", characters:[
-          {id:uid(), name:"Elyndra Nachtblut", klasse:"Zauberer", rolle:"DPS", equipment:{}},
-          {id:uid(), name:"Elyndra Zweitcharakter", klasse:"Geistmeister", rolle:"Support", equipment:{}}
-        ]},
-        {id:uid(), name:"Torvin Eisenfaust", rank:"Offizier", characters:[
-          {id:uid(), name:"Torvin Eisenfaust", klasse:"Gladiator", rolle:"DPS", equipment:{}}
-        ]},
-        {id:uid(), name:"Sira Windfeder", rank:"Mitglied", characters:[
-          {id:uid(), name:"Sira Windfeder", klasse:"Ranger", rolle:"DPS", equipment:{}},
-          {id:uid(), name:"Sira Schattenklinge", klasse:"Assassine", rolle:"DPS", equipment:{}}
-        ]},
-        {id:uid(), name:"Dorn Grauwolf", rank:"Rekrut", characters:[
-          {id:uid(), name:"Dorn Grauwolf", klasse:"Assassine", rolle:"DPS", equipment:{}}
-        ]}
-      ];
-      await saveMembers();
-    }
-    // Migration: convert old hauptklasse/klassen/equipment model to the multi-character model
-    let migrated = false;
+    // Ab hier nur In-Memory-Vorgaben. Gespeichert wird erst, wenn jemand mit Berechtigung etwas ändert —
+    // anonyme Besucher dürfen und sollen beim Laden nichts schreiben.
+    state.classes = Array.isArray(R.classes) ? R.classes : ["Templer","Gladiator","Assassine","Ranger","Zauberer","Geistmeister","Kleriker","Kantor"];
+    state.members = Array.isArray(R.members) ? R.members : [];
+    state.events = Array.isArray(R.events) ? R.events : [];
+    state.tickets = Array.isArray(R.tickets) ? R.tickets : [];
+    state.publicTickets = Array.isArray(R.publicTickets) ? R.publicTickets : [];
+    const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+    state.signups = isObj(R.signups) ? R.signups : {};
+    state.votes = isObj(R.votes) ? R.votes : {};
+    state.pollvotes = isObj(R.pollvotes) ? R.pollvotes : {};
+    state.polls = Array.isArray(R.polls) ? R.polls : [];
+    state.loot = Array.isArray(R.loot) ? R.loot : [];
+    state.gallery = Array.isArray(R.gallery) ? R.gallery : [];
+    state.activity = Array.isArray(R.activity) ? R.activity : [];
+    state.faq = Array.isArray(R.faq) ? R.faq : FAQ_DEFAULTS.map(x=>({...x}));
+    state.news = Array.isArray(R.news) ? R.news : [
+      {id:uid(), title:"Willkommen bei BlutAdler", when:"Neu"},
+      {id:uid(), title:"Bewerbungen laufen über „Tickets → Öffentlich“", when:"Jetzt"}
+    ];
+    state.stats = isObj(R.stats) ? R.stats : {siege:0};
+
+    // Migrationen älterer Datenstände (nur im Speicher, werden beim nächsten Speichern mitgeschrieben)
     state.members.forEach(m=>{
       if(!m.characters){
-        const oldKlassen = m.klassen || (m.klasse ? [m.klasse] : (state.classes[0] ? [state.classes[0]] : []));
+        const oldKlassen = m.klassen || (m.klasse ? [m.klasse] : []);
         const oldHaupt = m.hauptklasse || m.klasse || oldKlassen[0] || "";
-        const oldEquip = m.equipment || {};
-        m.characters = oldKlassen.length ? oldKlassen.map(k=>({
-          id:uid(),
-          name: k===oldHaupt ? m.name : `${m.name} (${k})`,
-          klasse: k,
-          rolle: "DPS",
-          equipment: k===oldHaupt ? oldEquip : {}
-        })) : [{id:uid(), name:m.name, klasse:state.classes[0]||"", rolle:"DPS", equipment:{}}];
-        // Hauptcharakter (= alte Hauptklasse) an erste Stelle
-        const hi = m.characters.findIndex(c=>c.klasse===oldHaupt);
-        if(hi > 0){ const [prim] = m.characters.splice(hi,1); m.characters.unshift(prim); }
+        m.characters = oldKlassen.map(k=>({id:uid(), name: k===oldHaupt ? m.name : `${m.name} (${k})`, klasse:k, rolle:"DPS", equipment: k===oldHaupt ? (m.equipment||{}) : {}}));
         delete m.klasse; delete m.klassen; delete m.hauptklasse; delete m.equipment;
-        migrated = true;
       }
-      (m.characters||[]).forEach(c=>{ if(!c.rolle){ c.rolle = "DPS"; migrated = true; } });
+      (m.characters||[]).forEach(c=>{ if(!c.rolle) c.rolle = "DPS"; if(!c.equipment) c.equipment = {}; });
     });
-    if(migrated) await saveMembers();
-    if(!state.events){
-      state.events = [
-        {id:uid(), typ:"Raid", name:"Ladra", date:"2026-09-14", time:"20:00", desc:"Wöchentlicher Gilden-Raid. Vollständige Gruppe erforderlich, bitte pünktlich einloggen."},
-        {id:uid(), typ:"Treffen", name:"Gildentreffen", date:"2026-09-20", time:"19:30", desc:"Besprechung der nächsten Season-Ziele und Loot-Regeln."}
-      ];
-      await saveEvents();
-    }
-    // Migration: normalize old free-text events to typ/name model
-    let eventsMigrated = false;
     state.events.forEach(ev=>{
-      if(!ev.typ){
-        ev.typ = "Sonstiges";
-        ev.name = ev.title || "Termin";
-        delete ev.title;
-        eventsMigrated = true;
-      }
+      if(!ev.typ){ ev.typ = "Sonstiges"; ev.name = ev.title || "Termin"; delete ev.title; }
     });
-    if(eventsMigrated) await saveEvents();
-    if(!state.tickets){
-      state.tickets = [
-        {id:uid(), num:1042, title:"Bewerbung: Thorne", author:"Thorne", desc:"Möchte der Gilde beitreten.", status:"Offen", dateStr:"19.09.2026", replies:[]},
-        {id:uid(), num:1041, title:"Loot-Streit Zitadelle", author:"Dravok", desc:"Beim letzten Raid war die Regel für epische Drops nicht ganz klar.", status:"In Arbeit", dateStr:"18.09.2026", replies:[]},
-        {id:uid(), num:1039, title:"Discord-Rolle fehlt", author:"Ravena", desc:"Die Gildenrolle wurde nach dem Beitritt nicht automatisch vergeben.", status:"Offen", dateStr:"17.09.2026", replies:[]},
-        {id:uid(), num:1035, title:"Raidzeit verschieben", author:"Nyxara", desc:"Bitte die Freitags-Raidzeit um eine Stunde nach hinten schieben.", status:"Geschlossen", dateStr:"15.09.2026", replies:[]}
-      ];
-      await saveTickets();
-    }
-    if(!state.publicTickets){
-      state.publicTickets = [
-        {id:uid(), num:2001, title:"Feature: Filter für die Klassenübersicht", author:"Anonym", desc:"Wäre cool, wenn man die Member-Liste nach Klasse filtern könnte.", status:"Offen", dateStr:"19.09.2026", replies:[]},
-        {id:uid(), num:2000, title:"Bug: Datum im Kalender falsch formatiert", author:"Gast", desc:"Bei manchen Events wird das Datum falsch herum angezeigt.", status:"In Arbeit", dateStr:"18.09.2026", replies:[]}
-      ];
-      await savePublicTickets();
-    }
-    try{
-      const nw = await window.storage.get("news", true);
-      state.news = nw ? JSON.parse(nw.value) : null;
-    }catch(e){ state.news = null; }
-    if(!state.news){
-      state.news = [
-        {id:uid(), title:"Raidnacht: Zitadelle des Blutes", when:"Fr, 20:00 Uhr"},
-        {id:uid(), title:"Neue Rekruten-Runde gestartet", when:"Seit gestern"},
-        {id:uid(), title:"Clanwar gegen Nachtvolk gewonnen", when:"Letzten Sonntag"}
-      ];
-      await saveNews();
-    }
-    try{
-      const st = await window.storage.get("stats", true);
-      state.stats = st ? JSON.parse(st.value) : null;
-    }catch(e){ state.stats = null; }
-    if(!state.stats){
-      state.stats = {siege:0};
-      await saveStats();
-    }
     state.loaded = true;
   }
 
-  async function saveMembers(){ try{ await window.storage.set("members", JSON.stringify(state.members), true); }catch(e){ reportStorageFailure("Mitglieder", e); } }
-  async function saveClasses(){ try{ await window.storage.set("classes", JSON.stringify(state.classes), true); }catch(e){ reportStorageFailure("Klassen", e); } }
-  async function saveEvents(){ try{ await window.storage.set("events", JSON.stringify(state.events), true); }catch(e){ reportStorageFailure("Kalender", e); } }
-  async function saveTickets(){ try{ await window.storage.set("tickets", JSON.stringify(state.tickets), true); }catch(e){ reportStorageFailure("Tickets", e); } }
-  async function savePublicTickets(){ try{ await window.storage.set("publicTickets", JSON.stringify(state.publicTickets), true); }catch(e){ reportStorageFailure("Öffentliche Tickets", e); } }
-  async function saveNews(){ try{ await window.storage.set("news", JSON.stringify(state.news), true); }catch(e){ reportStorageFailure("Neuigkeiten", e); } }
-  async function saveStats(){ try{ await window.storage.set("stats", JSON.stringify(state.stats), true); }catch(e){ reportStorageFailure("Statistiken", e); } }
+  // Speichert einen Schlüssel. Bei Änderungen, die der Server mit dem aktuellen Stand zusammenführt
+  // (z. B. wenn jemand zwischenzeitlich ein Ticket angelegt hat), wird der zusammengeführte Stand übernommen.
+  async function persistKey(key, value, apply){
+    const json = JSON.stringify(value);
+    let extra;
+    if(Array.isArray(value) && syncedIds[key]){
+      const cur = new Set(value.map(x=>x && x.id));
+      const removed = [...syncedIds[key]].filter(id=>!cur.has(id));
+      if(removed.length) extra = {removed};
+    }
+    const res = await window.storage.set(key, json, true, extra);
+    let finalVal = value;
+    if(res && typeof res.value === "string" && res.value !== json){
+      try{ finalVal = JSON.parse(res.value); if(apply) apply(finalVal); }catch(e){}
+    }
+    rememberSynced(key, finalVal);
+    return finalVal;
+  }
+  async function saveMembers(){
+    try{
+      await persistKey("members", state.members, v=>{
+        state.members = v;
+        if(state.currentUser){
+          const me = v.find(m=>m.id===state.currentUser.id || m.discordId===state.currentUser.discordId);
+          if(me) state.currentUser = me;
+        }
+      });
+    }catch(e){ reportStorageFailure("Mitglieder", e); }
+  }
+  async function saveClasses(){ try{ await persistKey("classes", state.classes, v=>{ state.classes=v; }); }catch(e){ reportStorageFailure("Klassen", e); } }
+  async function saveEvents(){ try{ await persistKey("events", state.events, v=>{ state.events=v; }); }catch(e){ reportStorageFailure("Kalender", e); } }
+  async function saveTickets(){ try{ await persistKey("tickets", state.tickets, v=>{ state.tickets=v; }); }catch(e){ reportStorageFailure("Tickets", e); } }
+  async function savePublicTickets(){ try{ await persistKey("publicTickets", state.publicTickets, v=>{ state.publicTickets=v; }); }catch(e){ reportStorageFailure("Öffentliche Tickets", e); } }
+  async function saveNews(){ try{ await persistKey("news", state.news, v=>{ state.news=v; }); }catch(e){ reportStorageFailure("Neuigkeiten", e); } }
+  async function saveStats(){ try{ await persistKey("stats", state.stats, v=>{ state.stats=v; }); }catch(e){ reportStorageFailure("Statistiken", e); } }
+  async function saveSignups(){ try{ await persistKey("signups", state.signups, v=>{ state.signups=v; }); }catch(e){ reportStorageFailure("Anmeldungen", e); } }
+  async function saveVotes(){ try{ await persistKey("votes", state.votes, v=>{ state.votes=v; }); }catch(e){ reportStorageFailure("Abstimmung", e); } }
+  async function savePolls(){ try{ await persistKey("polls", state.polls, v=>{ state.polls=v; }); }catch(e){ reportStorageFailure("Umfragen", e); } }
+  async function savePollvotes(){ try{ await persistKey("pollvotes", state.pollvotes, v=>{ state.pollvotes=v; }); }catch(e){ reportStorageFailure("Umfrage-Stimmen", e); } }
+  async function saveLoot(){ try{ await persistKey("loot", state.loot, v=>{ state.loot=v; }); }catch(e){ reportStorageFailure("Loot", e); } }
+  async function saveFaq(){ try{ await persistKey("faq", state.faq, v=>{ state.faq=v; }); }catch(e){ reportStorageFailure("FAQ", e); } }
+  async function reloadAllData(){
+    loadPromise = null;
+    await ensureLoaded();
+  }
 
   /* ---------------- Login flow ---------------- */
   const gameSelectScreen = document.getElementById("game-select-screen");
@@ -1556,33 +1701,27 @@
     await ensureLoaded();
     let existing = state.members.find(m => m.discordId === discordUser.id);
     if(existing){
-      existing.name = discordUser.username;
-      existing.avatar = discordUser.avatar;
-      // Self-healing: the designated admin (checked server-side in the
-      // worker) always gets Leader back, even if it was changed by mistake.
-      if(discordUser.isAdmin) existing.rank = "Leader";
-      await saveMembers();
-      state.currentUser = existing;
-      localStorage.setItem(DISCORD_SESSION_KEY, JSON.stringify(discordUser));
-      goToApp();
+      let changed = false;
+      if(existing.name !== discordUser.username){ existing.name = discordUser.username; changed = true; }
+      if(existing.avatar !== discordUser.avatar){ existing.avatar = discordUser.avatar; changed = true; }
+      // Self-healing: the designated admin (checked server-side in the worker) is always Leader.
+      if(discordUser.isAdmin && existing.rank !== "Leader"){ existing.rank = "Leader"; changed = true; }
+      if(changed) await saveMembers();
+      existing = state.members.find(m => m.discordId === discordUser.id) || existing;
     } else {
-      // New member: no class picker, no modal — straight into the site as
-      // a Gast. They only become Rekrut once an admin accepts their
-      // application ticket (which is where Klasse/Rolle/Ingame-Name get set).
+      // New member: straight into the site as a Gast. They only become Rekrut once an admin
+      // accepts their application (the worker creates the record and decides the rank).
       const member = {
-        id: uid(),
-        name: discordUser.username,
-        discordId: discordUser.id,
-        avatar: discordUser.avatar,
-        rank: discordUser.isAdmin ? "Leader" : "Gast",
-        characters: []
+        id: uid(), name: discordUser.username, discordId: discordUser.id, avatar: discordUser.avatar,
+        rank: discordUser.isAdmin ? "Leader" : "Gast", characters: []
       };
       state.members.push(member);
       await saveMembers();
-      state.currentUser = member;
-      localStorage.setItem(DISCORD_SESSION_KEY, JSON.stringify(discordUser));
-      goToApp();
+      existing = state.members.find(m => m.discordId === discordUser.id) || member;
     }
+    state.currentUser = existing;
+    localStorage.setItem(DISCORD_SESSION_KEY, JSON.stringify(discordUser));
+    goToApp();
   }
 
   // Called once on page load: picks up ?discord_id=&discord_username=&discord_avatar=
@@ -1598,17 +1737,18 @@
       alert("Discord-Login fehlgeschlagen: " + discordError);
       return true;
     }
-    const discordId = params.get("discord_id");
+    // Erfolg: der Worker hängt alles an den URL-Fragment (#...), der nie an einen Server gesendet wird.
+    const hp = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const discordId = hp.get("discord_id");
     if(!discordId) return false;
-    const discordAdmin = params.get("discord_admin") === "true";
     const discordUser = {
       id: discordId,
-      username: params.get("discord_username") || "Unbekannt",
-      avatar: params.get("discord_avatar") || "",
-      isAdmin: discordAdmin
+      username: hp.get("discord_username") || "Unbekannt",
+      avatar: hp.get("discord_avatar") || "",
+      isAdmin: hp.get("discord_admin") === "true",
+      token: hp.get("discord_token") || ""
     };
-    // Clean the OAuth params out of the URL so refreshing doesn't re-trigger this.
-    window.history.replaceState({}, document.title, window.location.pathname);
+    window.history.replaceState({}, document.title, window.location.pathname);   // Token aus der Adresszeile entfernen
     logInAsDiscordUser(discordUser);
     return true;
   }
@@ -1620,7 +1760,11 @@
       const raw = localStorage.getItem(DISCORD_SESSION_KEY);
       if(!raw) return false;
       const discordUser = JSON.parse(raw);
-      if(!discordUser || !discordUser.id) return false;
+      // Alte Sitzungen ohne Token (vor der Absicherung) und abgelaufene Tokens gelten als abgemeldet.
+      if(!discordUser || !discordUser.id || !discordUser.token || tokenExpired(discordUser.token)){
+        localStorage.removeItem(DISCORD_SESSION_KEY);
+        return false;
+      }
       logInAsDiscordUser(discordUser);
       return true;
     }catch(e){ return false; }
@@ -1640,16 +1784,18 @@
   const backLink = document.getElementById("back-to-dashboard-link");
   if(backLink) backLink.addEventListener("click", (e)=> e.preventDefault());
 
-  document.getElementById("logout-btn").addEventListener("click", ()=>{
+  document.getElementById("logout-btn").addEventListener("click", async ()=>{
     if(state.currentUser){
       // Log out, but stay right here — login is optional, so there's no
       // separate gate to send people back to anymore.
       state.currentUser = null;
+      authToken = null;
       localStorage.removeItem(DISCORD_SESSION_KEY);
       stopMusic();
       state.musicStarted = false;
       retryMusicOnFirstInteraction(); // re-arm in case the listeners already self-removed
       state.view = "home";
+      await reloadAllData();   // nach dem Abmelden dürfen keine privaten Daten im Speicher bleiben
       render();
     } else {
       if(!discordConfigured()){
@@ -1676,6 +1822,7 @@
      form fields, icons and SVG artwork so their own colors stay intact. */
   const LETTER_GRAD_SKIP_TAGS = new Set(["SCRIPT","STYLE","SVG","INPUT","SELECT","TEXTAREA","IFRAME"]);
   const LETTER_GRAD_SKIP_CLASSES = [
+    "no-grad","modal-close-x",
     "btn","discord-btn","logout-btn","dots-btn","class-chip-remove","set-haupt","char-tab",
     "badge","class-badge","class-badge-btn","status","haupt-tag","equip-icon","letter-grad",
     "rank-Leader","rank-CoLeader","rank-Offizier","rank-Mitglied","rank-Rekrut",
@@ -1717,7 +1864,9 @@
     {id:"home", label:"Dashboard", icon:"▦"},
     {id:"member", label:"Member", icon:"👤", fullAccessOnly:true},
     {id:"kalender", label:"Kalender", icon:"🗓️", fullAccessOnly:true},
+    {id:"loot", label:"Loot", icon:"💎", fullAccessOnly:true},
     {id:"ticket", label:"Tickets", icon:"🎫"},
+    {id:"community", label:"Community", icon:"💬"},
     {id:"admin", label:"Admin", icon:"🛡️", adminOnly:true}
   ];
 
@@ -1774,17 +1923,41 @@
       `;
     }).join("");
 
+    const nextEv = [...state.events]
+      .filter(ev => eventStartMs(ev) > Date.now() - 3*3600*1000)
+      .sort((a,b)=>eventStartMs(a)-eventStartMs(b))[0];
+    const countdownCard = nextEv ? `
+      <div class="panel countdown-panel">
+        <div class="countdown-label">Nächstes Event</div>
+        <div class="countdown-name">${(EVENT_TYPES[nextEv.typ]||EVENT_TYPES.Sonstiges).icon} ${escapeHtml(nextEv.name)}</div>
+        <div class="countdown-when">${new Date(nextEv.date+"T12:00:00").toLocaleDateString("de-DE",{weekday:"long", day:"2-digit", month:"long"})}, ${escapeHtml(nextEv.time)} Uhr</div>
+        <div class="countdown-timer no-grad" id="countdown-timer" data-start="${eventStartMs(nextEv)}">${formatCountdown(eventStartMs(nextEv) - Date.now())}</div>
+      </div>` : "";
+
     return `
       <div class="page-title">Dashboard</div>
       <div class="page-sub">${greeting}</div>
       <div class="title-underline"></div>
+
+      ${countdownCard}
 
       <h3 class="section-heading">Neues von BlutAdler</h3>
       ${news.length ? `<div class="news-gallery">${galleryCards}</div>` : `<div class="empty-note">Noch keine Neuigkeiten.</div>`}
     `;
   }
 
+  let countdownTimer = null;
   function attachHomeEvents(){
+    if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; }
+    const timerEl = document.getElementById("countdown-timer");
+    if(timerEl){
+      const start = parseInt(timerEl.dataset.start, 10);
+      countdownTimer = setInterval(()=>{
+        const el = document.getElementById("countdown-timer");
+        if(!el){ clearInterval(countdownTimer); countdownTimer = null; return; }
+        el.textContent = formatCountdown(start - Date.now());
+      }, 1000);
+    }
     const loginLink = document.getElementById("home-login-link");
     if(loginLink){
       loginLink.addEventListener("click", (e)=>{
@@ -1803,6 +1976,51 @@
       return avatarColors[h % avatarColors.length];
     }
 
+    // Raid-Roster: wie viele Tanks/Heiler/DPS/Support gibt es (ohne Gäste)?
+    const rosterMembers = state.members.filter(m=>m.rank !== "Gast");
+    const rosterMain = {Tank:0, Heiler:0, DPS:0, Support:0}, rosterAll = {Tank:0, Heiler:0, DPS:0, Support:0};
+    const classCount = {};
+    rosterMembers.forEach(m=>(m.characters||[]).forEach((c,i)=>{
+      if(rosterAll[c.rolle] !== undefined) rosterAll[c.rolle]++;
+      if(i===0 && rosterMain[c.rolle] !== undefined) rosterMain[c.rolle]++;
+      classCount[c.klasse] = (classCount[c.klasse]||0) + 1;
+    }));
+    const rosterPanel = `
+      <div class="panel">
+        <h3>Raid-Roster</h3>
+        <div class="roster-grid">
+          ${["Tank","Heiler","DPS","Support"].map(r=>`
+            <div class="roster-card">
+              <div class="roster-icon">${ROLLE_ICON[r]}</div>
+              <div class="roster-num">${rosterMain[r]}</div>
+              <div class="roster-label">${r}</div>
+              <div class="roster-sub">${rosterAll[r]} Charaktere gesamt</div>
+            </div>`).join("")}
+        </div>
+        <div class="roster-classes">${Object.keys(classCount).sort((a,b)=>classCount[b]-classCount[a]).map(k=>`<span class="class-badge">${escapeHtml(k)} · ${classCount[k]}</span>`).join(" ") || `<span class="empty-note">Noch keine Charaktere.</span>`}</div>
+      </div>`;
+
+    // Anwesenheit über alle abgeschlossenen Events
+    const doneEvents = state.events.filter(e=>e.attendanceDone);
+    const attended = {};
+    doneEvents.forEach(e=>(state.signups[e.id]||[]).forEach(x=>{ if(x.attended===true) attended[x.memberId] = (attended[x.memberId]||0) + 1; }));
+
+    // Gear-Rangliste (Top 10 Charaktere)
+    const ranking = [];
+    rosterMembers.forEach(m=>(m.characters||[]).forEach(c=>ranking.push({m, c, score:gearScore(c)})));
+    ranking.sort((a,b)=>b.score-a.score);
+    const rankingPanel = `
+      <div class="panel">
+        <h3>Gear-Rangliste</h3>
+        <div class="page-sub" style="margin-bottom:12px;">Score aus ausgerüsteten Teilen: Unique 86 · Epic 40 · sonstige 10.</div>
+        ${ranking.length ? `<div class="rank-list">${ranking.slice(0,10).map((x,i)=>`
+          <div class="rank-list-row">
+            <span class="rank-pos">#${i+1}</span>
+            <span class="rank-name">${escapeHtml(x.c.name)} <small>${escapeHtml(x.c.klasse)} · ${escapeHtml(x.c.rolle||"DPS")} · ${escapeHtml(x.m.name)}</small></span>
+            <span class="rank-score">${x.score}</span>
+          </div>`).join("")}</div>` : `<div class="empty-note">Noch keine Charaktere.</div>`}
+      </div>`;
+
     const rows = state.members.map(m => {
       const prim = primaryCharacter(m);
       const chars = m.characters || [];
@@ -1819,6 +2037,7 @@
           </div>
         </td>
         <td data-label="Rolle">${escapeHtml(prim.rolle || "DPS")}</td>
+        <td data-label="Anwesenheit">${doneEvents.length && m.rank !== "Gast" ? `${attended[m.id]||0}/${doneEvents.length} · ${Math.round((attended[m.id]||0)/doneEvents.length*100)}%` : "–"}</td>
         <td data-label="Klasse">
           <div class="char-pill-list">
             ${chars.map(c=>`
@@ -1850,16 +2069,20 @@
       <div class="page-sub">Die Schwingen der Gilde.</div>
       <div class="title-underline"></div>
 
+      ${rosterPanel}
+
       <div class="panel member-table-panel">
         <table>
           <thead>
             <tr>
-              <th>NAME</th><th>ROLLE</th><th>KLASSE</th>${admin ? "<th></th>" : ""}
+              <th>NAME</th><th>ROLLE</th><th>ANWESENHEIT</th><th>KLASSE</th>${admin ? "<th></th>" : ""}
             </tr>
           </thead>
           <tbody id="member-tbody">${rows}</tbody>
         </table>
       </div>
+
+      ${rankingPanel}
 
       ${renderCharacterModal()}
     `;
@@ -1915,38 +2138,109 @@
     `;
   }
 
-  function renderKalender(){
-    const admin = isAdmin(state.currentUser);
-    const sorted = [...state.events].sort((a,b)=> new Date(a.date)-new Date(b.date));
-    const rows = sorted.map(ev => {
-      const meta = EVENT_TYPES[ev.typ] || EVENT_TYPES.Sonstiges;
-      return `
-      <div class="event-row">
-        <div class="event-date"><div class="d">${new Date(ev.date).getDate()}</div><div class="m">${new Date(ev.date).toLocaleDateString('de-DE',{month:'short'})}</div></div>
+  function eventSignupInfo(ev){
+    const list = (state.signups && state.signups[ev.id]) || [];
+    const yes = list.filter(x=>x.status==="zu").sort((a,b)=>a.ts-b.ts);
+    const max = ev.max || Infinity;
+    const confirmed = yes.slice(0, max), waitlist = yes.slice(max);
+    const no = list.filter(x=>x.status==="ab");
+    const byRole = {Tank:0, Heiler:0, DPS:0, Support:0};
+    confirmed.forEach(x=>{ if(byRole[x.rolle] !== undefined) byRole[x.rolle]++; });
+    return {list, confirmed, waitlist, no, byRole, max};
+  }
+
+  function renderEventRow(ev, admin, user){
+    const meta = EVENT_TYPES[ev.typ] || EVENT_TYPES.Sonstiges;
+    const past = eventStartMs(ev) < Date.now() - 3*3600*1000;
+    const info = eventSignupInfo(ev);
+    const my = user ? info.list.find(x=>x.memberId===user.id) : null;
+    const chars = (user && user.characters) || [];
+    const canSign = hasFullAccess(user) && chars.length > 0 && !past;
+    const waitIdx = my && my.status==="zu" ? info.waitlist.findIndex(x=>x.memberId===user.id) : -1;
+    const expanded = !!state.expandedEvents[ev.id];
+    const roleChips = Object.keys(info.byRole).map(r=>`<span class="role-chip">${ROLLE_ICON[r]} ${info.byRole[r]}</span>`).join("");
+
+    const group = (title, arr)=> arr.length ? `<div class="part-group"><div class="part-title">${title} (${arr.length})</div><div class="part-chips">${arr.map(x=>`<span class="part-chip">${escapeHtml(x.charName||x.name)} <small>${escapeHtml(x.klasse||"")}</small></span>`).join("")}</div></div>` : "";
+    const participants = expanded ? `
+      <div class="participants">
+        ${["Tank","Heiler","DPS","Support"].map(r=>group(`${ROLLE_ICON[r]} ${r}`, info.confirmed.filter(x=>x.rolle===r))).join("")}
+        ${group("⏳ Warteliste", info.waitlist)}
+        ${group("❌ Abgesagt", info.no)}
+        ${!info.list.length ? `<div class="empty-note">Noch keine Anmeldungen.</div>` : ""}
+      </div>` : "";
+
+    const attendance = admin && state.attendanceOpen[ev.id] ? `
+      <div class="participants">
+        <div class="part-title">Anwesenheit ${ev.attendanceDone ? "(abgeschlossen)" : ""}</div>
+        ${info.confirmed.length ? info.confirmed.map(x=>`
+          <div class="attend-row">
+            <span>${escapeHtml(x.charName||x.name)} <small>${escapeHtml(x.klasse||"")}</small></span>
+            <span>
+              <button class="btn btn-small ${x.attended===true?'btn-primary':'btn-ghost'}" data-action="attend" data-ev="${ev.id}" data-member="${x.memberId}" data-val="true">✓ da</button>
+              <button class="btn btn-small ${x.attended===false?'btn-danger':'btn-ghost'}" data-action="attend" data-ev="${ev.id}" data-member="${x.memberId}" data-val="false">✗ fehlte</button>
+            </span>
+          </div>`).join("") : `<div class="empty-note">Keine Zusagen vorhanden.</div>`}
+        ${!ev.attendanceDone ? `<button class="btn btn-primary btn-small" data-action="attendance-done" data-ev="${ev.id}" style="margin-top:10px;">Anwesenheit abschließen</button>` : ""}
+      </div>` : "";
+
+    return `
+      <div class="event-row event-row-wide">
+        <div class="event-date"><div class="d">${new Date(ev.date+"T12:00:00").getDate()}</div><div class="m">${new Date(ev.date+"T12:00:00").toLocaleDateString('de-DE',{month:'short'})}</div></div>
         <div class="event-body">
           <span class="badge evtype-${ev.typ}">${meta.icon} ${meta.label}</span>
           <h4>${escapeHtml(ev.name)}</h4>
           ${ev.desc ? `<p>${escapeHtml(ev.desc)}</p>` : ""}
-          <div class="event-time">${ev.time} Uhr</div>
+          <div class="event-time">${ev.time} Uhr${ev.max ? ` · max. ${ev.max} Spieler` : ""}${ev.attendanceDone ? " · ✓ Anwesenheit erfasst" : ""}</div>
+          <div class="signup-box">
+            <div class="signup-summary">✅ ${info.confirmed.length}${ev.max ? `/${ev.max}` : ""} zugesagt${info.waitlist.length ? ` · ⏳ ${info.waitlist.length} Warteliste` : ""} ${roleChips}</div>
+            ${canSign ? `
+            <div class="signup-actions">
+              ${chars.length > 1
+                ? `<select data-signup-char="${ev.id}">${chars.map(c=>`<option value="${c.id}" ${(my ? my.charId : chars[0].id)===c.id ? "selected" : ""}>${escapeHtml(c.name)} · ${escapeHtml(c.rolle||"DPS")} · ${escapeHtml(c.klasse)}</option>`).join("")}</select>`
+                : `<span class="signup-char-one">${escapeHtml(chars[0].name)} · ${escapeHtml(chars[0].rolle||"DPS")}</span>`}
+              <button class="btn btn-small ${my && my.status==='zu' ? 'btn-primary' : 'btn-ghost'}" data-action="signup" data-ev="${ev.id}" data-status="zu">✓ Zusagen</button>
+              <button class="btn btn-small ${my && my.status==='ab' ? 'btn-danger' : 'btn-ghost'}" data-action="signup" data-ev="${ev.id}" data-status="ab">✗ Absagen</button>
+              ${my ? `<span class="signup-state">${my.status==="zu" ? (waitIdx>=0 ? `⏳ Warteliste (Platz ${waitIdx+1})` : "✅ Du bist dabei") : "❌ Abgesagt"}</span>` : ""}
+            </div>` : (hasFullAccess(user) && !chars.length && !past ? `<div class="signup-hint">Lege zuerst einen Charakter an, um dich anzumelden.</div>` : "")}
+            <button class="link-btn" data-action="toggle-participants" data-ev="${ev.id}">Teilnehmer ${expanded ? "ausblenden" : "anzeigen"}</button>
+            ${participants}
+            ${attendance}
+          </div>
         </div>
-        ${admin ? `<button class="btn btn-danger btn-small" data-action="delete-event" data-id="${ev.id}">Löschen</button>` : ""}
-      </div>
-    `;}).join("");
+        ${admin ? `<div class="event-admin-actions">
+          <button class="btn btn-ghost btn-small" data-action="toggle-attendance" data-ev="${ev.id}">Anwesenheit</button>
+          <button class="btn btn-danger btn-small" data-action="delete-event" data-id="${ev.id}">Löschen</button>
+          ${ev.seriesId ? `<button class="btn btn-danger btn-small" data-action="delete-series" data-id="${ev.id}">Serie löschen</button>` : ""}
+        </div>` : ""}
+      </div>`;
+  }
 
+  function renderKalender(){
+    const user = state.currentUser;
+    const admin = isAdmin(user);
+    const now = Date.now();
+    const sorted = [...state.events].sort((a,b)=> eventStartMs(a)-eventStartMs(b));
+    const upcoming = sorted.filter(ev => eventStartMs(ev) >= now - 3*3600*1000);
+    const past = sorted.filter(ev => eventStartMs(ev) < now - 3*3600*1000).reverse();
     const selectedTemplate = state.newEventTemplate || EVENT_TEMPLATES[0].name;
 
     return `
       <div class="ticket-topbar">
         <div>
           <div class="page-title">Kalender</div>
-          <div class="page-sub" style="margin-bottom:0;">Aion 2 — Dungeons, Raids und Gilden-Events.</div>
+          <div class="page-sub" style="margin-bottom:0;">Aion 2 — Dungeons, Raids und Gilden-Events. Zeiten in Gildenzeit (Berlin).</div>
         </div>
         ${admin ? `<button class="btn btn-primary" id="open-event-modal-btn">+ Event erstellen</button>` : ""}
       </div>
 
       <div class="panel">
-        ${sorted.length ? rows : `<div class="empty-note">Noch keine Termine eingetragen.</div>`}
+        ${upcoming.length ? upcoming.map(ev=>renderEventRow(ev, admin, user)).join("") : `<div class="empty-note">Keine anstehenden Termine.</div>`}
       </div>
+
+      ${past.length ? `
+        <button class="link-btn" data-action="toggle-past" style="margin-bottom:12px;">${state.showPastEvents ? "Vergangene Events ausblenden" : `Vergangene Events anzeigen (${past.length})`}</button>
+        ${state.showPastEvents ? `<div class="panel">${past.slice(0,10).map(ev=>renderEventRow(ev, admin, user)).join("")}</div>` : ""}
+      ` : ""}
 
       ${admin ? renderEventModal(selectedTemplate) : ""}
     `;
@@ -1972,8 +2266,16 @@
             `).join("")}
           </div>
 
-          <div class="page-sub" style="margin:20px 0 8px;">Datum &amp; Uhrzeit</div>
+          <div class="page-sub" style="margin:20px 0 8px;">Datum &amp; Uhrzeit (Gildenzeit)</div>
           <div class="field"><input id="ev-datetime" type="datetime-local"></div>
+          <div class="field">
+            <label for="ev-repeat">Wiederholung</label>
+            <select id="ev-repeat">
+              <option value="1">Einmalig</option>
+              <option value="8">Wöchentlich (8 Termine)</option>
+              <option value="12">Wöchentlich (12 Termine)</option>
+            </select>
+          </div>
           <div class="field"><input id="ev-note" type="text" placeholder="Notiz (optional), z. B. Gruppe 1"></div>
           <button class="btn btn-primary btn-wide" id="add-event-btn">Event anlegen</button>
         </div>
@@ -2135,6 +2437,23 @@
     const authorMember = t.authorId ? state.members.find(m=>m.id===t.authorId) : state.members.find(m=>m.name===t.author);
     const canAccept = system==="public" && admin && !t.accepted && authorMember && authorMember.rank === "Gast" && t.ingameName && t.klasse && t.rolle;
     const canManage = admin; // both boards are admin-managed
+    const canVote = system==="public" && isOfficer(state.currentUser) && t.klasse && t.ingameName && t.authorId && !t.accepted;
+    let voteHtml = "";
+    if(canVote){
+      const vts = state.votes[t.id] || {};
+      const yes = Object.keys(vts).filter(id=>vts[id]==="yes"), no = Object.keys(vts).filter(id=>vts[id]==="no");
+      const mineV = vts[state.currentUser.id];
+      const nameOf = id => (state.members.find(m=>m.id===id) || {}).name || "?";
+      voteHtml = `
+        <div class="vote-box">
+          <div class="part-title">Abstimmung der Offiziere (intern)</div>
+          <div class="vote-actions">
+            <button class="btn btn-small ${mineV==="yes" ? "btn-primary" : "btn-ghost"}" data-action="vote-ticket" data-id="${t.id}" data-val="yes">👍 Dafür (${yes.length})</button>
+            <button class="btn btn-small ${mineV==="no" ? "btn-danger" : "btn-ghost"}" data-action="vote-ticket" data-id="${t.id}" data-val="no">👎 Dagegen (${no.length})</button>
+          </div>
+          <div class="vote-names">${yes.map(id=>"👍 "+escapeHtml(nameOf(id))).concat(no.map(id=>"👎 "+escapeHtml(nameOf(id)))).join(" · ") || "Noch keine Stimmen."}</div>
+        </div>`;
+    }
     return `
       <div class="modal-overlay" id="ticket-modal-overlay">
         <div class="modal modal-wide">
@@ -2143,6 +2462,7 @@
           <div class="sub">von ${escapeHtml(t.author)}${t.accepted ? " · ✓ Angenommen" : ""}</div>
           ${(t.ingameName || t.klasse || t.rolle) ? `<div class="ticket-meta" style="margin-bottom:10px;">Ingame-Name: ${escapeHtml(t.ingameName||'—')} · Klasse: ${escapeHtml(t.klasse||'—')} · Rolle: ${escapeHtml(t.rolle||'—')}</div>` : ""}
           <p style="font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-bottom:14px;">${escapeHtml(t.desc)}</p>
+          ${voteHtml}
           ${t.replies.map(r=>`<div class="reply"><div class="who">${escapeHtml(r.by)}</div>${escapeHtml(r.text)}</div>`).join("")}
           ${canManage ? `
             <div class="reply-form">
@@ -2261,12 +2581,48 @@
         </div>
       </div>
 
+      ${renderAdminExtras()}
+
       <div class="panel">
         <h3>Hinweis</h3>
         <p style="color:var(--text-dim); font-size:13.5px; line-height:1.6;">
           Rang- und Klassenänderungen sowie das Entfernen von Mitgliedern erfolgen im Bereich „Member“.
           Dort findest du hinter jeder Zeile den Admin-Bereich mit den passenden Steuerelementen.
         </p>
+      </div>
+    `;
+  }
+
+  function renderAdminExtras(){
+    const wishMap = {};
+    state.members.forEach(m=>(m.characters||[]).forEach(c=>(c.wishlist||[]).forEach(w=>{ (wishMap[w] = wishMap[w] || []).push(c.name); })));
+    const wishRows = Object.keys(wishMap).sort((x,y)=>wishMap[y].length-wishMap[x].length).slice(0,30);
+    return `
+      <div class="panel">
+        <h3>FAQ &amp; Regeln verwalten</h3>
+        <div class="faq-admin-list">
+          ${state.faq.map(f=>`<div class="news-row"><span>${escapeHtml(f.q)}</span><button class="class-chip-remove" data-action="delete-faq" data-id="${f.id}" title="Löschen">✕</button></div>`).join("") || `<div class="empty-note">Noch keine Einträge.</div>`}
+        </div>
+        <div class="field" style="margin-top:14px;"><label for="new-faq-q">Frage / Überschrift</label><input id="new-faq-q" type="text" placeholder="z. B. Welche Regeln gelten beim Loot?"></div>
+        <div class="field"><label for="new-faq-a">Antwort / Text</label><textarea id="new-faq-a" placeholder="Die Antwort…"></textarea></div>
+        <button class="btn btn-primary btn-small" id="add-faq-btn">Hinzufügen</button>
+      </div>
+
+      <div class="panel">
+        <h3>Wunschlisten-Übersicht</h3>
+        <div class="page-sub" style="margin-bottom:12px;">Welche Items wünschen sich die Charaktere am häufigsten?</div>
+        ${wishRows.length ? `<div class="rank-list">${wishRows.map(w=>`
+          <div class="rank-list-row">
+            <span class="rank-pos">${wishMap[w].length}×</span>
+            <span class="rank-name">${rarityDotHtml(w)}${escapeHtml(w)} <small>${escapeHtml(wishMap[w].join(", "))}</small></span>
+          </div>`).join("")}</div>` : `<div class="empty-note">Noch keine Wünsche eingetragen.</div>`}
+      </div>
+
+      <div class="panel">
+        <h3>Aktivitäts-Log</h3>
+        <div class="page-sub" style="margin-bottom:12px;">Wird vom Server geschrieben und lässt sich nicht nachträglich ändern.</div>
+        ${state.activity.length ? `<div class="activity-list">${state.activity.slice(0,60).map(x=>`
+          <div class="activity-row"><span class="activity-ts">${formatDateTime(x.ts)}</span><span class="activity-actor">${escapeHtml(x.actor)}</span><span class="activity-text">${escapeHtml(x.text)}</span></div>`).join("")}</div>` : `<div class="empty-note">Noch keine Einträge.</div>`}
       </div>
     `;
   }
@@ -2338,6 +2694,11 @@
     const left = EQUIP_SLOTS.filter(s=>s.side==="left");
     const right = EQUIP_SLOTS.filter(s=>s.side==="right");
 
+    function rarityDot(val){
+      if(/\(Unique\)/.test(val)) return `<span class="rarity-dot rarity-unique" title="Unique"></span>`;
+      if(/\(Epic\)/.test(val)) return `<span class="rarity-dot rarity-epic" title="Epic"></span>`;
+      return "";
+    }
     function slotBtn(s){
       const val = (c.equipment||{})[s.key] || "";
       return `
@@ -2345,7 +2706,7 @@
           <span class="equip-icon">${s.icon}</span>
           <span class="equip-info">
             <span class="equip-label">${s.label}</span>
-            <span class="equip-value">${val ? escapeHtml(val) : '– leer –'}</span>
+            <span class="equip-value">${rarityDot(val)}${val ? escapeHtml(val) : '– leer –'}</span>
           </span>
         </button>
       `;
@@ -2357,12 +2718,26 @@
       </button>
     `).join("");
 
+    const wl = c.wishlist || [];
+    const wishPanel = `
+      <div class="panel">
+        <h3>Wunschliste</h3>
+        <div class="page-sub" style="margin-bottom:12px;">Was fehlt ${canManage ? "dir" : "diesem Charakter"} noch? Admins sehen alle Wünsche gesammelt.</div>
+        <div class="wish-list">${wl.length ? wl.map(w=>`<span class="wish-chip">${rarityDotHtml(w)}${escapeHtml(w)}${canManage ? ` <button class="wish-x" data-action="wish-remove" data-item="${escapeHtml(w)}" aria-label="Entfernen">✕</button>` : ""}</span>`).join("") : `<span class="empty-note">Noch nichts auf der Wunschliste.</span>`}</div>
+        ${canManage ? `<div class="add-class-row" style="margin-top:12px;">
+          <input id="wish-input" list="all-items-list" placeholder="Item suchen oder eintippen…">
+          <datalist id="all-items-list">${ALL_ITEMS.map(i=>`<option value="${escapeHtml(i)}">`).join("")}</datalist>
+          <button class="btn btn-primary btn-small" id="wish-add-btn">Hinzufügen</button>
+        </div>` : ""}
+      </div>`;
+
     return `
       <button class="btn btn-ghost btn-small" id="back-to-member" style="margin-bottom:18px;">← Zurück zu Mitgliedern</button>
       <div class="page-title">${escapeHtml(m.name)}</div>
       <div class="page-sub">
         <span class="badge rank-${m.rank}">${RANK_LABEL[m.rank]}</span>
         ${chars.length>1 ? `<span style="margin-left:8px;">${chars.length} Charaktere</span>` : ""}
+        <button class="btn btn-ghost btn-small" data-action="copy-profile" data-id="${m.id}" style="margin-left:12px;">🔗 Profil-Link kopieren</button>
       </div>
 
       <div class="char-switcher">
@@ -2371,7 +2746,7 @@
       </div>
 
       <div class="panel">
-        <h3>${escapeHtml(c.name)} <span class="class-badge" style="margin-left:8px;">${escapeHtml(c.klasse)}</span></h3>
+        <h3>${escapeHtml(c.name)} <span class="class-badge" style="margin-left:8px;">${escapeHtml(c.klasse)}</span> <span class="class-badge" style="margin-left:6px;" title="Unique 86 · Epic 40 · sonstige 10">Gear-Score ${gearScore(c)}</span></h3>
         <div class="page-sub" style="margin-bottom:18px;">Klicke auf einen Slot, um die Ausrüstung ${canManage ? "zu bearbeiten" : "anzusehen"}.</div>
         <div class="paperdoll">
           <div class="equip-col">${left.map(slotBtn).join("")}</div>
@@ -2379,6 +2754,8 @@
           <div class="equip-col">${right.map(slotBtn).join("")}</div>
         </div>
       </div>
+
+      ${wishPanel}
 
       ${renderSlotEditor(m, c)}
       ${renderCharacterModal()}
@@ -2440,6 +2817,31 @@
   }
 
   function attachCharacterEvents(){
+    document.querySelectorAll('[data-action="copy-profile"]').forEach(btn=>btn.addEventListener("click", ()=>{
+      const url = location.origin + location.pathname + "?profile=" + encodeURIComponent(btn.dataset.id);
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(()=>alert("Profil-Link kopiert:\n" + url), ()=>prompt("Profil-Link:", url));
+      } else { prompt("Profil-Link:", url); }
+    }));
+    const wishAdd = document.getElementById("wish-add-btn");
+    if(wishAdd) wishAdd.addEventListener("click", async ()=>{
+      const m = state.members.find(x=>x.id===state.characterFor);
+      const c = m && activeCharacterOf(m);
+      const val = (document.getElementById("wish-input").value || "").trim().slice(0,100);
+      if(!c || !val) return;
+      c.wishlist = c.wishlist || [];
+      if(!c.wishlist.includes(val) && c.wishlist.length < 40) c.wishlist.push(val);
+      await saveMembers();
+      render();
+    });
+    document.querySelectorAll('[data-action="wish-remove"]').forEach(btn=>btn.addEventListener("click", async ()=>{
+      const m = state.members.find(x=>x.id===state.characterFor);
+      const c = m && activeCharacterOf(m);
+      if(!c) return;
+      c.wishlist = (c.wishlist || []).filter(x=>x !== btn.dataset.item);
+      await saveMembers();
+      render();
+    }));
     const back = document.getElementById("back-to-member");
     if(back){ back.addEventListener("click", ()=>{ state.view="member"; state.characterFor=null; state.activeCharId=null; render(); }); }
 
@@ -2616,6 +3018,20 @@
   }
 
   function attachAdminEvents(){
+    document.querySelectorAll('[data-action="delete-faq"]').forEach(btn=>btn.addEventListener("click", async ()=>{
+      state.faq = state.faq.filter(f=>f.id!==btn.dataset.id);
+      await saveFaq();
+      render();
+    }));
+    const addFaq = document.getElementById("add-faq-btn");
+    if(addFaq) addFaq.addEventListener("click", async ()=>{
+      const q = document.getElementById("new-faq-q").value.trim();
+      const a = document.getElementById("new-faq-a").value.trim();
+      if(!q || !a){ alert("Bitte Frage und Antwort ausfüllen."); return; }
+      state.faq.push({id:uid(), q, a});
+      await saveFaq();
+      render();
+    });
     // global guild class list (add / rename / delete class types)
     document.querySelectorAll('[data-action="rename-class"]').forEach(input=>{
       input.addEventListener("change", async ()=>{
@@ -2765,7 +3181,7 @@
     // Defensive: Member/Kalender/Charakter need at least Rekrut, Admin needs
     // Leader/Co-Leader. The nav already hides these links otherwise, but
     // guard here too in case state.view is stale (e.g. after a logout).
-    if((state.view==="member" || state.view==="kalender" || state.view==="character") && !hasFullAccess(state.currentUser)){
+    if((state.view==="member" || state.view==="kalender" || state.view==="character" || state.view==="loot") && !hasFullAccess(state.currentUser)){
       state.view = "home";
     }
     if(state.view==="admin" && !isAdmin(state.currentUser)){
@@ -2776,6 +3192,8 @@
       case "member": main.innerHTML = renderMember(); attachMemberEvents(); break;
       case "kalender": main.innerHTML = renderKalender(); attachKalenderEvents(); break;
       case "ticket": main.innerHTML = renderTicket(); attachTicketEvents(); break;
+      case "loot": main.innerHTML = renderLoot(); attachLootEvents(); break;
+      case "community": main.innerHTML = renderCommunity(); attachCommunityEvents(); break;
       case "admin": main.innerHTML = renderAdmin(); attachAdminEvents(); break;
       case "character": main.innerHTML = renderCharacter(); attachCharacterEvents(); break;
       default: main.innerHTML = renderHome();
@@ -2784,6 +3202,302 @@
     wrapLetters(document.getElementById("nav-user"));
     wrapLetters(document.getElementById("nav-brand-home"));
     wrapLetters(main);
+  }
+
+
+  /* ---------------- Loot ---------------- */
+  function renderLoot(){
+    const admin = isAdmin(state.currentUser);
+    const entries = [...state.loot].sort((a,b)=>(b.ts||0)-(a.ts||0));
+    return `
+      <div class="ticket-topbar">
+        <div>
+          <div class="page-title">💎 Loot</div>
+          <div class="page-sub" style="margin-bottom:0;">Wer hat welches Item bekommen?</div>
+        </div>
+        ${admin ? `<button class="btn btn-primary" id="open-loot-modal-btn">+ Loot eintragen</button>` : ""}
+      </div>
+      <div class="panel">
+        ${entries.length ? `<div class="loot-list">${entries.map(e=>`
+          <div class="loot-row">
+            <div class="loot-main">
+              <div class="loot-item">${rarityDotHtml(e.itemName)}${escapeHtml(e.itemName)}</div>
+              <div class="loot-meta">${escapeHtml(e.charName || e.memberName || "?")}${e.charName && e.memberName && e.charName !== e.memberName ? ` (${escapeHtml(e.memberName)})` : ""}${e.source ? ` · ${escapeHtml(e.source)}` : ""}${e.note ? ` · ${escapeHtml(e.note)}` : ""}</div>
+            </div>
+            <div class="loot-date">${escapeHtml(e.dateStr || "")}</div>
+            ${admin ? `<button class="class-chip-remove" data-action="delete-loot" data-id="${e.id}" title="Löschen">✕</button>` : ""}
+          </div>`).join("")}</div>` : `<div class="empty-note">Noch kein Loot eingetragen.</div>`}
+      </div>
+      ${admin ? renderLootModal() : ""}
+    `;
+  }
+  function renderLootModal(){
+    if(!state.openLootModal) return "";
+    const options = [];
+    state.members.filter(m=>m.rank !== "Gast").forEach(m=>(m.characters||[]).forEach(c=>{
+      options.push(`<option value="${m.id}|${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.klasse)} · ${escapeHtml(m.name)})</option>`);
+    }));
+    return `
+      <div class="modal-overlay" id="loot-modal-overlay">
+        <div class="modal modal-wide">
+          <button class="modal-close-x" id="close-loot-modal">✕</button>
+          <h2>Loot eintragen</h2>
+          <div class="field"><label for="loot-char">Empfänger (Charakter)</label>
+            <select id="loot-char"><option value="" disabled selected>Charakter wählen…</option>${options.join("")}</select></div>
+          <div class="field"><label for="loot-item">Item</label>
+            <input id="loot-item" list="loot-items-list" placeholder="Item suchen oder eintippen…">
+            <datalist id="loot-items-list">${ALL_ITEMS.map(i=>`<option value="${escapeHtml(i)}">`).join("")}</datalist></div>
+          <div class="field"><label for="loot-source">Woher? (optional)</label>
+            <input id="loot-source" list="loot-sources-list" placeholder="z. B. Festung Tiamat">
+            <datalist id="loot-sources-list">${EVENT_TEMPLATES.map(t=>`<option value="${escapeHtml(t.name)}">`).join("")}</datalist></div>
+          <div class="field"><label for="loot-note">Notiz (optional)</label><input id="loot-note" type="text" placeholder="z. B. Würfelgewinn"></div>
+          <button class="btn btn-primary btn-wide" id="add-loot-btn">Eintragen</button>
+        </div>
+      </div>`;
+  }
+  function attachLootEvents(){
+    const open = document.getElementById("open-loot-modal-btn");
+    if(open) open.addEventListener("click", ()=>{ state.openLootModal = true; render(); });
+    const close = document.getElementById("close-loot-modal");
+    if(close) close.addEventListener("click", ()=>{ state.openLootModal = false; render(); });
+    const ov = document.getElementById("loot-modal-overlay");
+    if(ov) ov.addEventListener("click", e=>{ if(e.target===ov){ state.openLootModal = false; render(); } });
+    document.querySelectorAll('[data-action="delete-loot"]').forEach(btn=>btn.addEventListener("click", async ()=>{
+      state.loot = state.loot.filter(x=>x.id!==btn.dataset.id);
+      await saveLoot();
+      render();
+    }));
+    const add = document.getElementById("add-loot-btn");
+    if(add) add.addEventListener("click", async ()=>{
+      const pick = document.getElementById("loot-char").value;
+      const itemName = document.getElementById("loot-item").value.trim().slice(0,100);
+      if(!pick || !itemName){ alert("Bitte Charakter und Item angeben."); return; }
+      const [memberId, charId] = pick.split("|");
+      const m = state.members.find(x=>x.id===memberId);
+      const c = m && (m.characters||[]).find(x=>x.id===charId);
+      state.loot.push({
+        id:uid(), ts:Date.now(), dateStr:new Date().toLocaleDateString("de-DE"),
+        itemName, memberId, memberName: m ? m.name : "", charId, charName: c ? c.name : "",
+        source: document.getElementById("loot-source").value.trim().slice(0,80),
+        note: document.getElementById("loot-note").value.trim().slice(0,120)
+      });
+      await saveLoot();
+      state.openLootModal = false;
+      render();
+    });
+  }
+
+  /* ---------------- Community: FAQ, Galerie, Umfragen ---------------- */
+  function workerBase(){ return DISCORD_CONFIG.workerUrl.replace(/\/$/, ""); }
+  function galleryImgUrl(id){ return `${workerBase()}/gallery/img?id=${encodeURIComponent(id)}`; }
+  async function reloadKey(key, setter){
+    const r = await readKey(key);
+    if(r.ok) setter(r.value);
+  }
+  async function resizeImageFile(file, maxDim, quality){
+    maxDim = maxDim || 1600; quality = quality || 0.82;
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return await new Promise(res=>canvas.toBlob(res, "image/jpeg", quality));
+  }
+
+  function renderCommunity(){
+    const user = state.currentUser;
+    const full = hasFullAccess(user);
+    const admin = isAdmin(user);
+    const tab = state.communityTab;
+    let body = "";
+
+    if(tab === "faq"){
+      body = state.faq.length
+        ? `<div class="panel">${state.faq.map(f=>`<details class="faq-item"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join("")}</div>`
+        : `<div class="empty-note">Noch keine Einträge.</div>`;
+    } else if(tab === "gallery"){
+      const item = state.openGalleryItem ? state.gallery.find(g=>g.id===state.openGalleryItem) : null;
+      const canDelete = item && user && (admin || item.uploaderDiscordId === user.discordId);
+      body = `
+        <div class="gallery-head">
+          ${full ? `<button class="btn btn-primary" id="gallery-upload-btn">+ Bild hochladen</button><input type="file" id="gallery-file" accept="image/*" style="display:none">` : `<span class="empty-note">Zum Hochladen musst du Rekrut oder höher sein.</span>`}
+        </div>
+        ${state.gallery.length ? `<div class="gallery-grid">${state.gallery.map(g=>`
+          <button class="gallery-thumb" data-action="open-image" data-id="${g.id}"><img src="${galleryImgUrl(g.id)}" loading="lazy" alt="${escapeHtml(g.caption || "Screenshot")}"></button>`).join("")}</div>` : `<div class="empty-note">Noch keine Bilder.</div>`}
+        ${item ? `
+          <div class="modal-overlay" id="gallery-modal-overlay">
+            <div class="modal modal-gallery">
+              <button class="modal-close-x" id="close-gallery-modal">✕</button>
+              <img class="gallery-full" src="${galleryImgUrl(item.id)}" alt="${escapeHtml(item.caption || "Screenshot")}">
+              <div class="gallery-caption">${escapeHtml(item.caption || "")}</div>
+              <div class="gallery-meta">von ${escapeHtml(item.uploaderName)} · ${formatDateTime(item.ts)}</div>
+              ${canDelete ? `<button class="btn btn-danger btn-small" data-action="delete-image" data-id="${item.id}" style="margin-top:10px;">Bild löschen</button>` : ""}
+            </div>
+          </div>` : ""}`;
+    } else {
+      if(!full){
+        body = `<div class="panel"><p style="color:var(--text-dim); font-size:13.5px; line-height:1.6;">Umfragen sind für angenommene Mitglieder (ab Rekrut) sichtbar.</p></div>`;
+      } else {
+        body = `
+          ${admin ? `<div style="margin-bottom:14px;"><button class="btn btn-primary" id="open-poll-modal-btn">+ Umfrage erstellen</button></div>` : ""}
+          ${state.polls.length ? state.polls.map(p=>{
+            const votes = state.pollvotes[p.id] || {};
+            const counts = {};
+            Object.values(votes).forEach(o=>{ counts[o] = (counts[o]||0) + 1; });
+            const total = Object.values(counts).reduce((a,b)=>a+b, 0);
+            return `
+              <div class="panel poll">
+                <div class="poll-q">${escapeHtml(p.question)} ${p.closed ? `<span class="badge rank-Mitglied">geschlossen</span>` : ""}</div>
+                ${p.options.map(o=>{
+                  const n = counts[o.id] || 0, pct = total ? Math.round(n/total*100) : 0;
+                  return `<button class="poll-opt ${votes[user.id]===o.id ? "mine" : ""}" data-action="poll-vote" data-poll="${p.id}" data-opt="${o.id}" ${p.closed ? "disabled" : ""}>
+                    <span class="poll-bar" style="width:${pct}%"></span><span class="poll-text">${escapeHtml(o.text)}</span><span class="poll-count">${n} · ${pct}%</span></button>`;
+                }).join("")}
+                <div class="poll-foot">${total} Stimme${total===1 ? "" : "n"}
+                  ${admin ? ` · <button class="link-btn" data-action="poll-close" data-id="${p.id}">${p.closed ? "Wieder öffnen" : "Schließen"}</button> · <button class="link-btn" data-action="poll-delete" data-id="${p.id}">Löschen</button>` : ""}</div>
+              </div>`;
+          }).join("") : `<div class="empty-note">Noch keine Umfragen.</div>`}
+          ${admin && state.openPollModal ? `
+            <div class="modal-overlay" id="poll-modal-overlay">
+              <div class="modal modal-wide">
+                <button class="modal-close-x" id="close-poll-modal">✕</button>
+                <h2>Neue Umfrage</h2>
+                <div class="field"><label for="poll-question">Frage</label><input id="poll-question" type="text" placeholder="z. B. Welcher Raid-Tag passt am besten?"></div>
+                <div class="field"><label for="poll-options">Antworten (eine pro Zeile, 2–8)</label><textarea id="poll-options" placeholder="Freitag&#10;Samstag&#10;Sonntag"></textarea></div>
+                <button class="btn btn-primary btn-wide" id="add-poll-btn">Umfrage starten</button>
+              </div>
+            </div>` : ""}`;
+      }
+    }
+
+    return `
+      <div class="ticket-topbar">
+        <div>
+          <div class="page-title">💬 Community</div>
+          <div class="page-sub" style="margin-bottom:0;">Regeln &amp; FAQ, Screenshots und Umfragen.</div>
+        </div>
+      </div>
+      <div class="ticket-tabs">
+        <button class="ticket-tab ${tab==="faq" ? "active" : ""}" data-action="community-tab" data-tab="faq">Regeln &amp; FAQ</button>
+        <button class="ticket-tab ${tab==="gallery" ? "active" : ""}" data-action="community-tab" data-tab="gallery">Galerie</button>
+        <button class="ticket-tab ${tab==="polls" ? "active" : ""}" data-action="community-tab" data-tab="polls">Umfragen${!full ? " 🔒" : ""}</button>
+      </div>
+      ${body}
+    `;
+  }
+
+  function attachCommunityEvents(){
+    const on = (sel, fn) => document.querySelectorAll(sel).forEach(el=>el.addEventListener("click", ()=>fn(el)));
+    on('[data-action="community-tab"]', btn=>{ state.communityTab = btn.dataset.tab; render(); });
+
+    // Galerie
+    const upBtn = document.getElementById("gallery-upload-btn");
+    const fileInput = document.getElementById("gallery-file");
+    if(upBtn && fileInput){
+      upBtn.addEventListener("click", ()=>fileInput.click());
+      fileInput.addEventListener("change", async ()=>{
+        const file = fileInput.files && fileInput.files[0];
+        if(!file) return;
+        try{
+          upBtn.disabled = true; upBtn.textContent = "Lade hoch …";
+          const blob = await resizeImageFile(file);
+          if(!blob) throw new Error("Bild konnte nicht verarbeitet werden");
+          const caption = prompt("Bildunterschrift (optional):", "") || "";
+          const res = await fetch(workerBase() + "/gallery/upload", {
+            method:"POST",
+            headers:{Authorization:"Bearer " + authToken, "Content-Type":"image/jpeg", "X-Caption":encodeURIComponent(caption)},
+            body: blob
+          });
+          if(!res.ok){ let msg = ""; try{ msg = (await res.json()).error; }catch(e){} throw new Error(msg || res.status); }
+          await reloadKey("gallery", v=>{ state.gallery = Array.isArray(v) ? v : []; });
+        }catch(e){ alert("Upload fehlgeschlagen: " + e.message); }
+        render();
+      });
+    }
+    on('[data-action="open-image"]', btn=>{ state.openGalleryItem = btn.dataset.id; render(); });
+    on('#close-gallery-modal', ()=>{ state.openGalleryItem = null; render(); });
+    const gov = document.getElementById("gallery-modal-overlay");
+    if(gov) gov.addEventListener("click", e=>{ if(e.target===gov){ state.openGalleryItem = null; render(); } });
+    on('[data-action="delete-image"]', async btn=>{
+      if(!confirm("Dieses Bild wirklich löschen?")) return;
+      try{
+        const res = await fetch(workerBase() + "/gallery/delete", {
+          method:"POST", headers:{Authorization:"Bearer " + authToken, "Content-Type":"application/json"}, body: JSON.stringify({id:btn.dataset.id})
+        });
+        if(!res.ok) throw new Error(res.status);
+        await reloadKey("gallery", v=>{ state.gallery = Array.isArray(v) ? v : []; });
+      }catch(e){ alert("Löschen fehlgeschlagen: " + e.message); }
+      state.openGalleryItem = null;
+      render();
+    });
+
+    // Umfragen
+    on('#open-poll-modal-btn', ()=>{ state.openPollModal = true; render(); });
+    on('#close-poll-modal', ()=>{ state.openPollModal = false; render(); });
+    const pov = document.getElementById("poll-modal-overlay");
+    if(pov) pov.addEventListener("click", e=>{ if(e.target===pov){ state.openPollModal = false; render(); } });
+    const addPoll = document.getElementById("add-poll-btn");
+    if(addPoll) addPoll.addEventListener("click", async ()=>{
+      const question = document.getElementById("poll-question").value.trim().slice(0,160);
+      const lines = Array.from(new Set(document.getElementById("poll-options").value.split("\n").map(x=>x.trim().slice(0,80)).filter(Boolean))).slice(0,8);
+      if(!question || lines.length < 2){ alert("Bitte eine Frage und mindestens 2 Antworten angeben."); return; }
+      state.polls.unshift({id:uid(), question, options:lines.map((t,i)=>({id:"o"+i+uid().slice(-4), text:t})), closed:false, createdAt:Date.now()});
+      await savePolls();
+      state.openPollModal = false;
+      render();
+    });
+    on('[data-action="poll-vote"]', async btn=>{
+      const poll = state.polls.find(p=>p.id===btn.dataset.poll);
+      if(!poll || poll.closed) return;
+      const me = state.currentUser;
+      state.pollvotes[poll.id] = Object.assign({}, state.pollvotes[poll.id] || {}, {[me.id]: btn.dataset.opt});
+      await savePollvotes();
+      render();
+    });
+    on('[data-action="poll-close"]', async btn=>{
+      const poll = state.polls.find(p=>p.id===btn.dataset.id);
+      if(!poll) return;
+      poll.closed = !poll.closed;
+      await savePolls();
+      render();
+    });
+    on('[data-action="poll-delete"]', async btn=>{
+      if(!confirm("Umfrage wirklich löschen?")) return;
+      state.polls = state.polls.filter(p=>p.id!==btn.dataset.id);
+      await savePolls();
+      render();
+    });
+  }
+
+  /* ---------------- Öffentliches Profil (?profile=<id>) ---------------- */
+  async function showPublicProfile(id){
+    const wrap = document.getElementById("profile-screen");
+    wrap.style.display = "block";
+    wrap.innerHTML = `<div class="profile-card"><div class="empty-note">Lade Profil …</div></div>`;
+    const back = `<button class="btn btn-ghost" id="profile-back" style="margin-top:18px;">← Zur Gildenseite</button>`;
+    try{
+      const res = await fetch(`${workerBase()}/profile?id=${encodeURIComponent(id)}`);
+      if(!res.ok) throw new Error("Profil nicht gefunden");
+      const p = await res.json();
+      wrap.innerHTML = `
+        <div class="profile-card">
+          <div class="profile-head">
+            ${p.avatar ? `<img class="profile-avatar" src="${escapeHtml(p.avatar)}" alt="">` : ""}
+            <div><div class="page-title" style="margin-bottom:6px;">${escapeHtml(p.name)}</div><span class="badge rank-${escapeHtml(p.rank)}">${escapeHtml(RANK_LABEL[p.rank] || p.rank)}</span></div>
+          </div>
+          ${(p.characters||[]).map(c=>`
+            <div class="panel">
+              <h3>${escapeHtml(c.name)} <span class="class-badge">${escapeHtml(c.klasse)}</span> <span class="class-badge">${escapeHtml(c.rolle||"DPS")}</span> <span class="class-badge">Gear-Score ${gearScore(c)}</span></h3>
+              <div class="profile-gear">${EQUIP_SLOTS.map(sl=>{ const v = (c.equipment||{})[sl.key]; return v ? `<div class="profile-slot"><span>${sl.icon} ${sl.label}</span><span>${rarityDotHtml(v)}${escapeHtml(v)}</span></div>` : ""; }).join("") || `<div class="empty-note">Keine Ausrüstung eingetragen.</div>`}</div>
+            </div>`).join("")}
+          ${back}
+        </div>`;
+    }catch(e){
+      wrap.innerHTML = `<div class="profile-card"><div class="empty-note">${escapeHtml(e.message)}</div>${back}</div>`;
+    }
+    const b = document.getElementById("profile-back");
+    if(b) b.addEventListener("click", ()=>{ window.location.href = window.location.origin + window.location.pathname; });
   }
 
   /* ---------------- Event wiring per view ---------------- */
@@ -2925,47 +3639,90 @@
   }
 
   function attachKalenderEvents(){
-    document.querySelectorAll('[data-action="delete-event"]').forEach(btn=>{
-      btn.addEventListener("click", async ()=>{
-        state.events = state.events.filter(e=>e.id!==btn.dataset.id);
-        await saveEvents();
-        render();
-      });
+    const on = (sel, fn) => document.querySelectorAll(sel).forEach(el=>el.addEventListener("click", ()=>fn(el)));
+
+    on('[data-action="delete-event"]', async btn=>{
+      if(!confirm("Dieses Event wirklich löschen?")) return;
+      state.events = state.events.filter(e=>e.id!==btn.dataset.id);
+      delete state.signups[btn.dataset.id];
+      await saveEvents();
+      await saveSignups();
+      render();
     });
-    const openBtn = document.getElementById("open-event-modal-btn");
-    if(openBtn){
-      openBtn.addEventListener("click", ()=>{
-        state.openEventModal = true;
-        render();
-      });
-    }
-    const closeBtn = document.getElementById("close-event-modal");
-    if(closeBtn){ closeBtn.addEventListener("click", ()=>{ state.openEventModal = false; render(); }); }
+    on('[data-action="delete-series"]', async btn=>{
+      const ev = state.events.find(e=>e.id===btn.dataset.id);
+      if(!ev || !ev.seriesId) return;
+      const today = new Date().toISOString().slice(0,10);
+      const doomed = state.events.filter(e=>e.seriesId===ev.seriesId && e.date >= today);
+      if(!confirm(`${doomed.length} kommende Termine dieser Serie löschen?`)) return;
+      const ids = new Set(doomed.map(e=>e.id));
+      state.events = state.events.filter(e=>!ids.has(e.id));
+      ids.forEach(id=>{ delete state.signups[id]; });
+      await saveEvents();
+      await saveSignups();
+      render();
+    });
+    on('#open-event-modal-btn', ()=>{ state.openEventModal = true; render(); });
+    on('#close-event-modal', ()=>{ state.openEventModal = false; render(); });
     const overlay = document.getElementById("event-modal-overlay");
-    if(overlay){
-      overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ state.openEventModal = false; render(); } });
-    }
-    document.querySelectorAll('[data-action="select-template"]').forEach(btn=>{
-      btn.addEventListener("click", ()=>{
-        state.newEventTemplate = btn.dataset.name;
-        render();
-      });
-    });
+    if(overlay){ overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ state.openEventModal = false; render(); } }); }
+    on('[data-action="select-template"]', btn=>{ state.newEventTemplate = btn.dataset.name; render(); });
+
     const addBtn = document.getElementById("add-event-btn");
     if(addBtn){
       addBtn.addEventListener("click", async ()=>{
-        const templateName = state.newEventTemplate || EVENT_TEMPLATES[0].name;
-        const template = EVENT_TEMPLATES.find(t=>t.name===templateName) || EVENT_TEMPLATES[0];
+        const template = EVENT_TEMPLATES.find(t=>t.name===(state.newEventTemplate || EVENT_TEMPLATES[0].name)) || EVENT_TEMPLATES[0];
         const dt = document.getElementById("ev-datetime").value;
         const note = document.getElementById("ev-note").value.trim();
+        const repeat = parseInt(document.getElementById("ev-repeat").value, 10) || 1;
         if(!dt){ alert("Bitte Datum und Uhrzeit angeben."); return; }
         const [date, time] = dt.split("T");
-        state.events.push({id:uid(), typ:template.typ, name:template.name, date, time: time || "20:00", desc:note});
+        const seriesId = repeat > 1 ? uid() : undefined;
+        for(let i=0;i<repeat;i++){
+          const ev = {id:uid(), typ:template.typ, name:template.name, date:addDaysISO(date, 7*i), time: time || "20:00", desc:note, max:template.max};
+          if(seriesId) ev.seriesId = seriesId;
+          state.events.push(ev);
+        }
         await saveEvents();
         state.openEventModal = false;
         render();
       });
     }
+
+    // --- Anmeldung mit Rolle / Warteliste ---
+    on('[data-action="signup"]', async btn=>{
+      const me = state.currentUser;
+      const evId = btn.dataset.ev;
+      const sel = document.querySelector(`[data-signup-char="${evId}"]`);
+      const chars = me.characters || [];
+      const ch = chars.find(c=>c.id === (sel ? sel.value : (chars[0] && chars[0].id))) || chars[0];
+      if(!ch){ alert("Lege zuerst einen Charakter an."); return; }
+      const rest = (state.signups[evId] || []).filter(x=>x.memberId !== me.id);
+      rest.push({memberId:me.id, name:me.name, charId:ch.id, charName:ch.name, klasse:ch.klasse, rolle:ch.rolle, status:btn.dataset.status, ts:Date.now()});
+      state.signups[evId] = rest;
+      await saveSignups();
+      render();
+    });
+    on('[data-action="toggle-participants"]', btn=>{ state.expandedEvents[btn.dataset.ev] = !state.expandedEvents[btn.dataset.ev]; render(); });
+    on('[data-action="toggle-past"]', ()=>{ state.showPastEvents = !state.showPastEvents; render(); });
+
+    // --- Anwesenheit (nur Admins) ---
+    on('[data-action="toggle-attendance"]', btn=>{ state.attendanceOpen[btn.dataset.ev] = !state.attendanceOpen[btn.dataset.ev]; render(); });
+    on('[data-action="attend"]', async btn=>{
+      const entry = (state.signups[btn.dataset.ev] || []).find(x=>x.memberId===btn.dataset.member);
+      if(!entry) return;
+      const val = btn.dataset.val === "true";
+      if(entry.attended === val) delete entry.attended; else entry.attended = val;
+      await saveSignups();
+      render();
+    });
+    on('[data-action="attendance-done"]', async btn=>{
+      const ev = state.events.find(e=>e.id===btn.dataset.ev);
+      if(!ev) return;
+      ev.attendanceDone = true;
+      await saveEvents();
+      render();
+    });
   }
 
   function attachTicketEvents(){
@@ -2998,6 +3755,15 @@
       overlay.addEventListener("click", (e)=>{ if(e.target===overlay){ state.openTicketModal = null; render(); } });
     }
 
+    document.querySelectorAll('[data-action="vote-ticket"]').forEach(btn=>btn.addEventListener("click", async ()=>{
+      const me = state.currentUser;
+      const tid = btn.dataset.id;
+      const cur = (state.votes[tid] || {})[me.id];
+      const next = cur === btn.dataset.val ? "" : btn.dataset.val;     // nochmal klicken = Stimme zurückziehen
+      state.votes[tid] = Object.assign({}, state.votes[tid] || {}, {[me.id]: next});
+      await saveVotes();
+      render();
+    }));
     const loginPromptBtn = document.getElementById("ticket-login-prompt");
     if(loginPromptBtn){
       loginPromptBtn.addEventListener("click", ()=> document.getElementById("logout-btn").click());
@@ -3115,14 +3881,25 @@
   // On load: an OAuth return (?discord_id=...) or a saved session takes us
   // straight past the game-select/login screens. Hide game-select-screen
   // immediately (before the async member lookup finishes) to avoid a flash.
-  const oauthReturnParams = new URLSearchParams(window.location.search);
-  const cameBackFromOAuth = oauthReturnParams.has("discord_id") || oauthReturnParams.has("discord_error");
-  const hasSavedSession = !!localStorage.getItem(DISCORD_SESSION_KEY);
-  if(cameBackFromOAuth || hasSavedSession){
+  const oauthSearch = new URLSearchParams(window.location.search);
+  const oauthHash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const cameBackFromOAuth = oauthHash.has("discord_id") || oauthSearch.has("discord_error");
+  let savedSession = null;
+  try{ savedSession = JSON.parse(localStorage.getItem(DISCORD_SESSION_KEY) || "null"); }catch(e){}
+  if(savedSession && (!savedSession.token || tokenExpired(savedSession.token))){
+    localStorage.removeItem(DISCORD_SESSION_KEY);
+    savedSession = null;
+  }
+  // Das Token muss VOR dem ersten Laden gesetzt sein, damit private Daten geladen werden können.
+  authToken = oauthHash.get("discord_token") || (savedSession && savedSession.token) || null;
+  const profileId = oauthSearch.get("profile");
+  if(cameBackFromOAuth || savedSession || profileId){
     gameSelectScreen.style.display = "none";
   }
   ensureLoaded();
-  if(!handleOAuthReturn()){
+  if(profileId){
+    showPublicProfile(profileId);
+  } else if(!handleOAuthReturn()){
     trySessionRestore();
   }
   retryMusicOnFirstInteraction();
